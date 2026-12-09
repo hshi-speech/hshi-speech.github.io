@@ -38,6 +38,9 @@ education:
     title: "B.Sc. in Computer Science and Technology"
     org: "Southwest Jiaotong University"
 service:
+  - label: "Committees"
+    items:
+      - 'Elected Member, APSIPA Speech and Language Processing Technical Committee (SLP-TC) <span class="muted">(2027–2029)</span>'
   - label: "Organizing"
     items:
       - 'Special Session Organizer, ICASSP 2027: <a href="https://hshi-speech.github.io/ICASSP-2027-Special-Session/">“Speaker Grounding in Speech LLMs: Recognition, Attribution, and Understanding in Multi-Talker Scenes”</a> <span class="muted">(upcoming)</span>'
