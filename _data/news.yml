@@ -1,4 +1,9 @@
 # Newest first. `papers` link to Publications; `label` is a short topic. Keep each entry to one or two lines.
+- date: "2026.12"
+  text: "Paper accepted to EACL 2027"
+  papers:
+    - label: "Hikari, on streaming speech translation and transcription"
+      id: eacl-2027-koshkin
 - date: "2026.10"
   text: "Accepted to IEEE TASLP"
   papers:

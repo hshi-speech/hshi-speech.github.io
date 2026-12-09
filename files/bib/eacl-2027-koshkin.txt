@@ -1,0 +1,11 @@
+@misc{koshkin2026streamingtranslation,
+  title         = {Streaming Translation and Transcription Through Speech-to-Text Causal Alignment},
+  author        = {Koshkin, Roman and Jeon, Haesung and Liu, Lianbo and Shi, Hao and Zhao, Mengjie and Fujita, Yusuke and Sudo, Yui},
+  year          = {2026},
+  eprint        = {2603.11578},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  doi           = {10.48550/arXiv.2603.11578},
+  url           = {https://arxiv.org/abs/2603.11578},
+  note          = {Accepted to EACL 2027}
+}

@@ -7,6 +7,27 @@
 #     - label: "Noisy input"
 #       src: /assets/audio/my-paper/noisy.wav
 
+- id: eacl-2027-koshkin
+  title: Streaming Translation and Transcription Through Speech-to-Text Causal Alignment
+  authors: Roman Koshkin, Haesung Jeon, Lianbo Liu, Hao Shi, Mengjie Zhao, Yusuke Fujita, Yui Sudo
+  venue: EACL
+  venue_full: Proc. EACL (to appear)
+  year: 2027
+  type: conference
+  themes:
+  - grounded
+  figure: /assets/figures/eacl-2027-koshkin.webp
+  links:
+    arxiv: https://arxiv.org/abs/2603.11578
+    bibtex: /files/bib/eacl-2027-koshkin.txt
+  details:
+  - label: Motivation
+    text: Simultaneous machine translation has traditionally relied on offline translation models coupled with human-engineered heuristics or learned read/write policies.
+  - label: Method
+    text: Hikari is a policy-free, end-to-end model for simultaneous speech-to-text translation and streaming transcription, in which the decision to wait is a WAIT token in the output vocabulary. Decoder Time Dilation counteracts the overrepresentation of WAIT tokens in training, and a supervised fine-tuning strategy trains the model to recover from delays.
+  - label: Results
+    text: Despite its modest size, Hikari delivers competitive translation quality at consistently low latency, comparing favorably with published IWSLT 2026 submissions up to 38x larger and with proprietary API systems across English-to-Japanese, German, and Russian.
+  abstract: Simultaneous machine translation (SiMT) has traditionally relied on offline machine translation models coupled with human-engineered heuristics or learned policies. We propose Hikari, a policy-free, end-to-end model for simultaneous speech-to-text translation and streaming transcription. We also introduce Decoder Time Dilation, a mechanism that counteracts the overrepresentation of WAIT tokens in training. We present a supervised fine-tuning strategy that trains the model to recover from delays, significantly improving the quality-latency trade-off. Despite its modest size, Hikari delivers competitive translation quality at consistently low latency, comparing favorably with published IWSLT 2026 submissions up to 38x larger and with proprietary API systems across en-ja, en-de, and en-ru. We release our model weights and code to facilitate further research.
 - id: 2026-taslp-shi
   title: 'Beyond Acoustic Prefixes: Persistent Access to Serialized Acoustic Memory for LLM-Based Multi-Talker Speech Recognition'
   authors: Hao Shi, Yuan Gao, Xugang Lu, Tatsuya Kawahara
