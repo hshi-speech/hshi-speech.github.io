@@ -32,7 +32,7 @@
   title: 'Beyond Acoustic Prefixes: Persistent Access to Serialized Acoustic Memory for LLM-Based Multi-Talker Speech Recognition'
   authors: Hao Shi, Yuan Gao, Xugang Lu, Tatsuya Kawahara
   venue: IEEE TASLP
-  venue_full: IEEE Transactions on Audio, Speech and Language Processing
+  venue_full: IEEE Transactions on Audio, Speech and Language Processing, vol. 34, pp. 4644–4658
   year: 2026
   type: journal
   themes:
@@ -98,7 +98,7 @@
   title: Distilling LLM Semantic Priors into Encoder-Only Multi-Talker ASR with Talker-Count Routing
   authors: Hao Shi, Yusuke Fujita, Roman Koshkin, Mengjie Zhao, Yuan Gao, Lianbo Liu, Yui Sudo
   venue: INTERSPEECH
-  venue_full: Proc. INTERSPEECH
+  venue_full: Proc. INTERSPEECH, pp. 6400–6404
   year: 2026
   type: conference
   themes:
@@ -107,6 +107,7 @@
   figure: /assets/figures/2026_interspeech_shi.webp
   links:
     arxiv: https://arxiv.org/abs/2603.10587
+    doi: https://doi.org/10.21437/Interspeech.2026-612
     bibtex: /files/bib/2026_interspeech_shi.txt
   details:
   - label: Motivation
@@ -120,7 +121,7 @@
   title: Speech-Worthy Alignment for Japanese SpeechLLMs via Direct Preference Optimization
   authors: Mengjie Zhao, Lianbo Liu, Yusuke Fujita, Hao Shi, Yuan Gao, Roman Koshkin, Yui Sudo
   venue: INTERSPEECH
-  venue_full: Proc. INTERSPEECH
+  venue_full: Proc. INTERSPEECH, pp. 2927–2931
   year: 2026
   type: conference
   themes:
@@ -128,6 +129,7 @@
   figure: /assets/figures/2026_interspeech_mengjie.webp
   links:
     arxiv: https://arxiv.org/abs/2603.12565
+    doi: https://doi.org/10.21437/Interspeech.2026-976
     bibtex: /files/bib/2026_interspeech_mengjie.txt
   details:
   - label: Motivation
@@ -141,7 +143,7 @@
   title: Training-Free Intelligibility-Guided Observation Addition for Noisy ASR
   authors: Haoyang Li, Changsong Liu, Wei Rao, Hao Shi, Sakriani Sakti, Eng Siong Chng
   venue: INTERSPEECH
-  venue_full: Proc. INTERSPEECH
+  venue_full: Proc. INTERSPEECH, pp. 3138–3143
   year: 2026
   type: conference
   themes:
@@ -149,6 +151,7 @@
   figure: /assets/figures/2026_interspeech_haoyang.webp
   links:
     arxiv: https://arxiv.org/abs/2602.20967
+    doi: https://doi.org/10.21437/Interspeech.2026-1096
     bibtex: /files/bib/2026_interspeech_haoyang.txt
   abstract: Automatic speech recognition (ASR) degrades severely in noisy environments. Although speech enhancement (SE) front-ends effectively suppress background noise, they often introduce artifacts that harm recognition. Observation addition (OA) addressed this issue by fusing noisy and SE enhanced speech, improving recognition without modifying the parameters of the SE or ASR models. This paper proposes an intelligibility-guided OA method, where fusion weights are derived from intelligibility estimates obtained directly from the backend ASR. Unlike prior OA methods based on trained neural predictors, the proposed method is training-free, reducing complexity and enhances generalization. Extensive experiments across diverse SE-ASR combinations and datasets demonstrate strong robustness and improvements over existing OA baselines. Additional analyses of intelligibility-guided switching-based alternatives and frame versus utterance-level OA further validate the proposed design.
 - id: report-2026-liu
@@ -174,7 +177,7 @@
     text: State-of-the-art kanji-level reading accuracy, sentence-level pronunciation matching top baselines, and the highest speaker similarity in zero-shot Japanese synthesis, with stable Japanese pronunciation regardless of prompt language.
   abstract: 'While large language model (LLM)-based text-to-speech (TTS) systems have achieved high-quality speech synthesis, most existing systems focus on English and Chinese. Japanese, however, remains under-explored, and its unique linguistic challenges, such as widespread context-dependent kanji polyphony, have yet to be adequately tackled. Here we introduce Sarashina2.2-TTS (https://github.com/sbintuitions/sarashina2.2-tts), a Japanese-centric LLM-TTS system that tackles these challenges through a dual approach: data strategy and evaluation methodology. First, we scale training to approximately 361k hours of speech, incorporating a balanced mix of Japanese and English data. Furthermore, we design a targeted data augmentation pipeline covering all 2,136 Joyo (regular-use) kanji designated by Japan''s Agency for Cultural Affairs to efficiently address kanji polyphony disambiguation. Second, we introduce the Joyo Kanji Yomi Benchmark (https://github.com/sbintuitions/JoyoKanji-Yomi-Benchmark), covering all 2,136 Joyo kanji and their 4,378 readings. Alongside this benchmark, we propose Kana-CER, a metric that compares synthesized speech against reference readings in the kana space, eliminating orthographic variations to directly measure pronunciation correctness. Experiments demonstrate that our targeted data augmentation significantly improves reading accuracy. Overall, Sarashina2.2-TTS achieves state-of-the-art kanji-level reading accuracy and matches top baselines on general sentence-level pronunciation, while delivering the highest speaker similarity in zero-shot Japanese speech synthesis. Furthermore, cross-lingual evaluation reveals that Sarashina2.2-TTS is the only system that maintains stable Japanese pronunciation regardless of the prompt language, confirming that our balanced training approach improves cross-lingual robustness.'
 - id: trans2025_shi
-  title: Combining Deterministic Enhanced Conditions With Dual-Streaming Encoding for Diffusion-Based Speech Enhancement
+  title: Combining Deterministic Enhanced Conditions with Dual-Streaming Encoding for Diffusion-Based Speech Enhancement
   authors: Hao Shi, Xugang Lu, Kazuki Shimada, Tatsuya Kawahara
   venue: IEEE TASLP
   venue_full: IEEE Transactions on Audio, Speech and Language Processing, vol. 33, pp. 4253–4266
@@ -199,7 +202,7 @@
     text: On CHiME-4, the proposed models leverage deterministic models effectively, achieving better enhancement scores and more stable performance than other diffusion-based SE models.
   abstract: 'Diffusion-based speech enhancement (SE) models need to incorporate correct prior knowledge as reliable conditions to generate accurate predictions. However, providing reliable conditions using noisy features is challenging. One solution is to use features enhanced by deterministic methods as conditions. However, the information distortion and loss caused by deterministic methods might affect the diffusion process. In this paper, we first investigate the effects of using different deterministic SE models as conditions for diffusion. We validate two conditions depending on whether the noisy feature was used as part of the condition: one using only the deterministic feature (deterministic-only), and the other using both deterministic and noisy features (deterministic-noisy). Preliminary investigation found that using deterministic enhanced conditions improves hearing experiences on real data, while the choice between using deterministic-only or deterministic-noisy conditions depends on the deterministic models. Based on these findings, we propose a dual-streaming encoding Repair-Diffusion Model for SE (DERDM-SE) to more effectively utilize both conditions. Moreover, we found that fine-grained deterministic models have greater potential in objective evaluation metrics, while UNet-based deterministic models provide more stable diffusion performance. Therefore, in the DERDM-SE, we propose a deterministic model that combines coarse- and fine-grained processing. Experimental results on CHiME4 show that the proposed models effectively leverage deterministic models to achieve better SE evaluation scores, along with more stable performance compared to other diffusion-based SE models.'
 - id: apsipa-trans-gao-2025
-  title: Multi-attribute Learning for Multi-level Emotion Recognition from Speech
+  title: Multi-Attribute Learning for Multi-Level Emotion Recognition from Speech
   authors: Yuan Gao, Hao Shi, Chenhui Chu, Tatsuya Kawahara
   venue: APSIPA Trans.
   venue_full: APSIPA Transactions on Signal and Information Processing, vol. 14, no. e20, pp. 1–29
@@ -214,10 +217,10 @@
     bibtex: /files/bib/apsipa-trans-gao-2025.txt
   abstract: 'In this paper, we propose a multi-level speech emotion recognition (SER) system that captures both acoustic and linguistic emotional features using only speech input. In particular, our approach utilizes an acoustic feature extractor (HuBERT) to process the input waveform, capturing acoustic emotional features while simultaneously performing automatic speech recognition (ASR) to implicitly learn linguistic information. The ASR-decoded transcriptions are then fed into a linguistic feature extractor (BERT) to explicitly encode linguistic emotional features. To combine these features, we introduce a temporal gated fusion method that dynamically modulates the contribution of each modality, addressing modality incongruity issues. Furthermore, integrating multi-attribute learning for emotion-related attributes such as gender and speaking style, further enhances SER performance. To address gradient conflicts inherent in multi-attribute learning, we propose a twostage fine-tuning framework employing adapters. Additionally, to mitigate the negative impact of ASR errors, we introduce an error correction module and a contrastive learning method to align representations learned from ground-truth text and the decoded transcriptions. Comprehensive experimental results on the IEMOCAP and MELD datasets validate that our method enhances SER ∗Corresponding author: gao.yuan.75x@st.kyoto-u.ac.jp. This work was supported by JST SPRING (JPMJSP2110), JST Moonshot R&D (JPMJPS2011). Received 08 May 2025; revised 10 June 2025; accepted 03 July 2025 ISSN 2048-7703; DOI 10.1561/116.20250025 © 2025 Y. Gao, H. Shi, C. Chu and T. Kawahara'
 - id: asru-2025-shi
-  title: Serialized Output Prompting for Large Language Model-based Multi-Talker Speech Recognition
+  title: Serialized Output Prompting for Large Language Model-Based Multi-Talker Speech Recognition
   authors: Hao Shi, Yusuke Fujita, Tomoya Mizumoto, Lianbo Liu, Atsushi Kojima, Yui Sudo
   venue: IEEE ASRU
-  venue_full: Proc. IEEE ASRU
+  venue_full: Proc. IEEE ASRU, pp. 1–8
   year: 2025
   type: conference
   themes:
@@ -240,10 +243,10 @@
     text: On LibriMix, the LLM-based SOT model does well with two talkers but fails to fully leverage the LLM in harder conditions such as three talkers; SOP significantly improves performance in both two- and three-talker conditions.
   abstract: Prompts are crucial for task definition and for improving the performance of large language models (LLM)-based systems. However, existing LLM-based multi-talker (MT) automatic speech recognition (ASR) systems either omit prompts or rely on simple task-definition prompts, with no prior work exploring the design of prompts to enhance performance. In this paper, we propose extracting serialized output prompts (SOP) and explicitly guiding the LLM using structured prompts to improve system performance (SOP-MT-ASR). A Separator and serialized Connectionist Temporal Classification (CTC) layers are inserted after the speech encoder to separate and extract MT content from the mixed speech encoding in a first-speaking-first-out manner. Subsequently, the SOP, which serves as a prompt for LLMs, is obtained by decoding the serialized CTC outputs using greedy search. To train the model effectively, we design a three-stage training strategy, consisting of serialized output training (SOT) fine-tuning, serialized speech information extraction, and SOP-based adaptation. Experimental results on the LibriMix dataset show that, although the LLM-based SOT model performs well in the two-talker scenario, it fails to fully leverage LLMs under more complex conditions, such as the three-talker scenario. The proposed SOP approach significantly improved performance under both two- and three-talker conditions.
 - id: asru_2025_mizumoto
-  title: Evaluating Japanese Dialect Robustness Across Speech and Text-based Large Language Models
+  title: Evaluating Japanese Dialect Robustness Across Speech and Text-Based Large Language Models
   authors: Tomoya Mizumoto, Yusuke Fujita, Hao Shi, Lianbo Liu, Atsushi Kojima, Yui Sudo
   venue: IEEE ASRU
-  venue_full: Proc. IEEE ASRU
+  venue_full: Proc. IEEE ASRU, pp. 1–7
   year: 2025
   type: conference
   themes:
@@ -278,7 +281,7 @@
   title: Reducing the Gap Between Pretrained Speech Enhancement and Recognition Models Using a Real Speech-Trained Bridging Module
   authors: Zhongjian Cui, Chenrui Cui, Tianrui Wang, Mengnan He, Hao Shi, Meng Ge, Caixia Gong, Longbiao Wang, Jianwu Dang
   venue: IEEE ICASSP
-  venue_full: Proc. IEEE ICASSP
+  venue_full: Proc. IEEE ICASSP, pp. 1–5
   year: 2025
   type: conference
   themes:
@@ -291,10 +294,10 @@
   abstract: "The information loss or distortion caused by single-channel speech enhancement (SE) harms the performance of automatic speech recognition (ASR). \nObservation addition (OA) is an effective post-processing method to improve ASR performance by balancing noisy and enhanced speech. \nDetermining the OA coefficient is crucial. \nHowever, the currently supervised OA coefficient module, called the bridging module, only utilizes simulated noisy speech for training, which has a severe mismatch with real noisy speech. \nIn this paper, we propose training strategies to train the bridging module with real noisy speech. \nFirst, DNSMOS is selected to evaluate the perceptual quality of real noisy speech with no need for the corresponding clean label to train the bridging module. \nAdditional constraints during training are introduced to enhance the robustness of the bridging module further. \nEach utterance is evaluated by the ASR back-end using various OA coefficients to obtain the word error rates (WERs). \nThe WERs are used to consist of a multidimensional vector. \nThis vector is introduced into the bridging module with multi-task learning and is used to determine the optimal OA coefficients. \nThe experimental results on the CHiME-4 dataset show that the proposed methods all had significant improvement compared with the simulated data trained bridging module, especially under real evaluation sets."
   legacy: Icassp2025cui
 - id: icassp-2025-zhao
-  title: Adapting Whisper for Code-Switching through Encoding Refining and Language-Aware Decoding
+  title: Adapting Whisper for Code-Switching Through Encoding Refining and Language-Aware Decoding
   authors: Jiahui Zhao, Hao Shi, Chenrui Cui, Tianrui Wang, Hexin Liu, Zhaoheng Ni, Lingxuan Ye, Longbiao Wang
   venue: IEEE ICASSP
-  venue_full: Proc. IEEE ICASSP
+  venue_full: Proc. IEEE ICASSP, pp. 1–5
   year: 2025
   type: conference
   themes:
@@ -356,7 +359,7 @@
   abstract: Serialized output training (SOT) attracts increasing attention due to its convenience and flexibility for multi-speaker automatic speech recognition (ASR). However, it is not easy to train with attention loss only. In this paper, we propose the overlapped encoding separation (EncSep) to fully utilize the benefits of the connectionist temporal classification (CTC) and attention (CTC-Attention) hybrid loss. This additional separator is inserted after the encoder to extract the multi-speaker information with CTC losses. Furthermore, we propose the serialized speech information guidance SOT (GEncSep) to further utilize the separated encodings. The separated streams are concatenated to provide single-speaker information to guide attention during decoding. The experimental results on Libri2Mix and Libri3Mix show that the single-speaker encoding can be separated from the overlapped encoding. The CTC loss helps to improve the encoder representation under complex scenarios (three-speaker and noisy conditions), which makes the EncSep have a relative improvement of more than 8% and 6% on the noisy Libri2Mix and Libri3Mix evaluation sets, respectively. GEncSep further improved performance, which was more than 12% and 9% relative improvement for the noisy Libri2Mix and Libri3Mix evaluation sets.
   legacy: Slt2024shi
 - id: interspeech-2024-shi
-  title: Dual-path Adaptation of Pretrained Feature Extraction Module for Robust Automatic Speech Recognition
+  title: Dual-Path Adaptation of Pretrained Feature Extraction Module for Robust Automatic Speech Recognition
   authors: Hao Shi, Tatsuya Kawahara
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 2850–2854
@@ -434,7 +437,7 @@
   abstract: Adapting an automatic speech recognition (ASR) system to unseen noise environments is crucial. Integrating adapters into neural networks has emerged as a potent technique for transfer learning. This study thoroughly investigates adapter-based ASR adaptation in noisy environments. We conducted experiments using the CHiME--4 dataset. The results show that inserting the adapter in the shallow layer yields superior effectiveness, and there is no significant difference between adapting solely within the shallow layer and adapting across all layers. The simulated data helps the system to improve its performance under real noise conditions. Nonetheless, when the amount of data is the same, the real data is more effective than the simulated data. Multi-condition training is still useful for adapter training. Furthermore, integrating adapters into speech enhancement-based ASR systems yields substantial improvements.
   legacy: Report2023shi
 - id: interspeech-2024-gao
-  title: Speech Emotion Recognition with Multi-level Acoustic and Semantic Information Extraction and Interaction
+  title: Speech Emotion Recognition with Multi-Level Acoustic and Semantic Information Extraction and Interaction
   authors: Yuan Gao, Hao Shi, Chenhui Chu, Tatsuya Kawahara
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 1060–1064
@@ -500,7 +503,7 @@
   abstract: Time-domain speech enhancement (SE) has recently been intensively investigated. Among recent works, DEMUCS introduces multi-resolution STFT loss to enhance performance. However, some resolutions used for STFT contain non-stationary signals, and it is challenging to learn multi-resolution frequency losses simultaneously with only one output. For better use of multi-resolution frequency information, we supplement multiple spectrograms in different frame lengths into the time-domain encoders. They extract stationary frequency information in both narrowband and wideband. We also adopt multiple decoder outputs, each of which computes its corresponding resolution frequency loss. Experimental results show that (1) it is more effective to fuse stationary frequency features than non-stationary features in the encoder, and (2) the multiple outputs consistent with the frequency loss improve performance. Experiments on the Voice-Bank dataset show that the proposed method obtained a 0.14 PESQ improvement.
   legacy: Icassp2023shi
 - id: waspaa-2023-zhong
-  title: Extending Audio Masked Autoencoders toward Audio Restoration
+  title: Extending Audio Masked Autoencoders Toward Audio Restoration
   authors: Zhi Zhong, Hao Shi, Masato Hirano, Kazuki Shimada, Kazuya Tateishi, Takashi Shibuya, Shusuke Takahashi, Yuki Mitsufuji
   venue: IEEE WASPAA
   venue_full: Proc. IEEE WASPAA, pp. 1–5
@@ -516,7 +519,7 @@
   abstract: Audio classification and restoration are among major downstream tasks in audio signal processing. However, restoration derives less of a benefit from pretrained models compared to the overwhelming success of pretrained models in classification tasks. Due to such unbalanced benefits, there has been rising interest in how to improve the performance of pretrained models for restoration tasks, e.g., speech enhancement (SE). Previous works have shown that the features extracted by pretrained audio encoders are effective for SE tasks, but these speech-specialized encoder-only models usually require extra decoders to become compatible with SE, and involve complicated pretraining procedures or complex data augmentation. Therefore, in pursuit of a universal audio model, the audio masked autoencoder (MAE) whose backbone is the autoencoder of Vision Transformers (ViT-AE), is extended from audio classification to SE, a representative restoration task with well-established evaluation standards. ViT-AE learns to restore masked audio signal via a mel-to-mel mapping during pretraining, which is similar to restoration tasks like SE. We propose variations of ViT-AE for a better SE performance, where the mel-to-mel variations yield high scores in non-intrusive metrics and the STFT-oriented variation is effective at intrusive metrics such as PESQ. Different variations can be used in accordance with the scenarios. Comprehensive evaluations reveal that MAE pretraining is beneficial to SE tasks and help the ViT-AE to better generalize to out-of-domain distortions. We further found that large-scale noisy data of general audio sources, rather than clean speech, is sufficiently effective for pretraining.
   legacy: WASPAA2023zhong
 - id: interspeech-2022-shi
-  title: Monaural Speech Enhancement Based on Spectrogram Decomposition for Convolutional Neural Network-sensitive Feature Extraction
+  title: Monaural Speech Enhancement Based on Spectrogram Decomposition for Convolutional Neural Network-Sensitive Feature Extraction
   authors: Hao Shi, Longbiao Wang, Sheng Li, Jianwu Dang, Tatsuya Kawahara
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 221–225
@@ -580,7 +583,7 @@
   abstract: Spoken accents severely degrade the performance of automatic speech recognition (ASR) systems. Domain adversarial training (DAT) is widely adopted for generating domain-invariant features to reduce the influence of accents. However, the generated features trained by DAT are still maintaining some accent discrimination information, limiting the ASR performance. In addition, the features generated by DAT of each accent have different degrees of residual accent discriminant information. In this paper, we propose an adaptive attention network with DAT to further eliminate the influence of retaining accent information in features generated by DAT. We employ the adaptive attention module to transform the encoder output to a more general representation. Experiments on the AESRC2020 dataset show that the proposed method can achieve satisfactory performance improvements on seen and unseen accent when the correct accent information is still preserved in the output of the encoder.
   legacy: Iscslp2022yang
 - id: interspeech-2022-song
-  title: Language-specific Characteristic Assistance for Code-switching Speech Recognition
+  title: Language-Specific Characteristic Assistance for Code-Switching Speech Recognition
   authors: Tongtong Song, Qiang Xu, Meng Ge, Longbiao Wang, Hao Shi, Yongjie Lv, Yuqin Lin, Jianwu Dang
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 3924–3928
@@ -597,7 +600,7 @@
   abstract: Dual-encoder structure successfully utilizes two languagespecific encoders (LSEs) for code-switching speech recognition. Because LSEs are initialized by two pre-trained languagespecific models (LSMs), the dual-encoder structure can exploit sufficient monolingual data and capture the individual language attributes. However, most existing methods have no language constraints on LSEs and underutilize language-specific knowledge of LSMs. In this paper, we propose a languagespecific characteristic assistance (LSCA) method to mitigate the above problems. Specifically, during training, we introduce two language-specific losses as language constraints and generate corresponding language-specific targets for them. During decoding, we take the decoding abilities of LSMs into account by combining the output probabilities of two LSMs and the mixture model to obtain the final predictions. Experiments show that either the training or decoding method of LSCA can improve the model’s performance. Furthermore, the best result can obtain up to 15.4% relative error reduction on the codeswitching test set by combining the training and decoding methods of LSCA. Moreover, the system can process code-switching speech recognition tasks well without extra shared parameters or even retraining based on two pre-trained LSMs by using our method.
   legacy: Interspeech2022song
 - id: interspeech-2022-xu
-  title: Self-Distillation Based on High-level Information Supervision for Compressing End-to-End ASR Model
+  title: Self-Distillation Based on High-Level Information Supervision for Compressing End-to-End ASR Model
   authors: Qiang Xu, Tongtong Song, Longbiao Wang, Hao Shi, Yuqin Lin, Yongjie Lv, Meng Ge, Qiang Yu, Jianwu Dang
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 1716–1720
@@ -613,7 +616,7 @@
   abstract: Model compression of ASR aims to reduce the model parameters while bringing as little performance degradation as possible. Knowledge Distillation (KD) is an efficient model compression method that transfers the knowledge from a large teacher model to a smaller student model. However, most of the existing KD methods study how to fully utilize the teacher’s knowledge without paying attention to the student’s own knowledge. In this paper, we explore whether the high-level information of the model itself is helpful for low-level information. We first propose neighboring feature self-distillation (NFSD) approach to distill the knowledge from the adjacent deeper layer to the shallow one, which shows significant performance improvement. Therefore, we further propose attention-based feature self-distillation (AFSD) approach to exploit more high-level information. Specifically, AFSD fuses the knowledge from multiple deep layers with an attention mechanism and distills it to a shallow one. The experimental results on AISHELL-1 dataset show that 7.3% and 8.3% relative character error rate (CER) reduction can be achieved from NFSD and AFSD, respectively. Inaddition, our proposed two approaches can be easily combined with the general teacher-student knowledge distillation method to achieve 12.4% and 13.4% relative CER reduction compared with the baseline student model, respectively.
   legacy: Interspeech2022xu
 - id: arxiv_song
-  title: Monolingual Recognizers Fusion for Code-switching Speech Recognition
+  title: Monolingual Recognizers Fusion for Code-Switching Speech Recognition
   authors: Tongtong Song, Qiang Xu, Haoyu Lu, Longbiao Wang, Hao Shi, Yuqin Lin, Yanbing Yang, Jianwu Dang
   venue: arXiv
   venue_full: arXiv preprint arXiv:2211.01046
@@ -627,7 +630,7 @@
     bibtex: /files/bib/arxiv_song.txt
   abstract: 'The bi-encoder structure has been intensively investigated in code-switching (CS) automatic speech recognition (ASR). However, most existing methods require the structures of two monolingual ASR models (MAMs) should be the same and only use the encoder of MAMs. This leads to the problem that pre-trained MAMs cannot be timely and fully used for CS ASR. In this paper, we propose a monolingual recognizers fusion method for CS ASR. It has two stages: the speech awareness (SA) stage and the language fusion (LF) stage. In the SA stage, acoustic features are mapped to two language-specific predictions by two independent MAMs. To keep the MAMs focused on their own language, we further extend the language-aware training strategy for the MAMs. In the LF stage, the BELM fuses two language-specific predictions to get the final prediction. Moreover, we propose a text simulation strategy to simplify the training process of the BELM and reduce reliance on CS data. Experiments on a Mandarin-English corpus show the efficiency of the proposed method. The mix error rate is significantly reduced on the test set after using open-source pre-trained MAMs.'
 - id: apsipa-2021-shi
-  title: Spectrograms Fusion-based End-to-end Robust Automatic Speech Recognition
+  title: Spectrograms Fusion-Based End-to-End Robust Automatic Speech Recognition
   authors: Hao Shi, Longbiao Wang, Sheng Li, Cunhang Fan, Jianwu Dang, Tatsuya Kawahara
   venue: APSIPA ASC
   venue_full: Proc. APSIPA ASC, pp. 438–442
