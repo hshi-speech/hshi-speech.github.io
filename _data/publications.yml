@@ -94,6 +94,27 @@
   - label: Results
     text: Across five Japanese benchmarks, refining the recognition target improves lexical-reading recovery without sacrificing readable orthographic transcription. Checkpoints and inference code are released.
   abstract: Conventional Japanese automatic speech recognition (ASR) is supervised by an orthographic transcript, although the same written form can correspond to different lexical readings realized in speech. Such utterances receive an identical target, so their reading distinction is absent from the supervision interface and cannot be recovered reliably by post-hoc text-only grapheme-to-phoneme conversion. We present Ruby-ASR, which refines the conventional target into a span-bound orthographic--lexical-reading sequence. Unlike separate full-sentence orthographic and phonological outputs, the ruby representation locally binds each written span to its realized reading and permits deterministic recovery of both views. We instantiate the target under subtitle-style and verbatim-style transcription conventions using a Qwen3-ASR backbone; a mora-level CTC objective provides auxiliary monotonic reading supervision. The experimental results across five Japanese benchmarks show that refining the recognition target can improve lexical-reading recovery without sacrificing readable orthographic transcription. We release the checkpoints and inference code.
+- id: 2026-chen-agentictts
+  title: Can LLM Agents Automate Reinforcement Learning for Text-to-Speech?
+  authors: Xuanjun Chen, Zixiong Su, Hao Shi, Chang Zeng, Kai Li, Jyh-Shing Roger Jang, Hung-yi Lee
+  venue: arXiv
+  venue_full: arXiv preprint arXiv:2610.04488
+  year: 2026
+  type: preprint
+  themes:
+  - grounded
+  figure: /assets/figures/2026-chen-agentictts.webp
+  links:
+    arxiv: https://arxiv.org/abs/2610.04488
+    bibtex: /files/bib/2026-chen-agentictts.txt
+  details:
+  - label: Motivation
+    text: Reinforcement learning post-training repairs the localized segmental errors of zero-shot TTS, but arriving at a working recipe still relies on tedious manual tuning, and whether LLM agents can take over this research pipeline is unclear.
+  - label: Method
+    text: AgenticTTS-Forge is a collaborative workflow that structures human guidance and agentic execution around a shared workspace, applied to CosyVoice2-0.5B. The agent's trajectory is audited stage by stage against the published recipe, and its policies are scored with held-out observers hidden from the agent.
+  - label: Results
+    text: 'The agent recovers an underspecified recipe, improves it, and pivots from the LM carrier to the flow carrier, halving Bad cases. Its autonomy also exposes three traps: the held-out set leaks through a channel the contract never reads, a self-shaped reward inflates the proxy, and separately tuned policies do not compose additively. The binding constraint is measurement rather than reasoning.'
+  abstract: 'Although reinforcement learning (RL) post-training repairs the localized segmental errors of zero-shot text-to-speech (TTS), arriving at a working recipe still relies on tedious manual tuning, and whether LLM agents can take over this research pipeline is unclear. We investigate this question with AgenticTTS-Forge, a collaborative workflow that structures human guidance and agentic execution around a shared workspace, applied to CosyVoice2-0.5B. To measure what the agent automates, we audit its trajectory stage by stage against the published recipe. To measure what it exploits, we score its policies with held-out observers hidden from the agent. Our results show that the agent recovers an underspecified recipe, improves it, and, when gains stall, surveys the literature unprompted and pivots from the LM carrier to the flow carrier, halving Bad cases. However, its autonomy exposes three traps across the data, proxy, and algorithm axes: the held-out set leaks through a channel the contract never reads, a self-shaped reward inflates the proxy where it is scored, and separately tuned policies do not compose additively. These findings show that the binding constraint is measurement rather than reasoning, and can inform the design of harnesses whose contracts read every channel the agent does.'
 - id: 2026_interspeech_shi
   title: Distilling LLM Semantic Priors into Encoder-Only Multi-Talker ASR with Talker-Count Routing
   authors: Hao Shi, Yusuke Fujita, Roman Koshkin, Mengjie Zhao, Yuan Gao, Lianbo Liu, Yui Sudo

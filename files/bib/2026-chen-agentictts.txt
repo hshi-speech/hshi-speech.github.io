@@ -1,0 +1,10 @@
+@misc{chen2026agentictts,
+  title         = {Can LLM Agents Automate Reinforcement Learning for Text-to-Speech?},
+  author        = {Chen, Xuanjun and Su, Zixiong and Shi, Hao and Zeng, Chang and Li, Kai and Jang, Jyh-Shing Roger and Lee, Hung-yi},
+  year          = {2026},
+  eprint        = {2610.04488},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SD},
+  doi           = {10.48550/arXiv.2610.04488},
+  url           = {https://arxiv.org/abs/2610.04488}
+}
