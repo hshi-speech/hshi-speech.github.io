@@ -1,6 +1,20 @@
 (function () {
   'use strict';
 
+  // Theme: follows the system until the reader chooses, then remembers the choice.
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = root.getAttribute('data-theme')
+        ? root.getAttribute('data-theme') === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
   var mobile = window.matchMedia('(max-width: 820px)');
   var box = document.querySelector('.subnav-box');
 

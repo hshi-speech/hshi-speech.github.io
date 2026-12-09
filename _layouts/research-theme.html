@@ -7,10 +7,9 @@ layout: default
 {% include subnav.html kind="research" %}
 <div class="page-main research-detail">
 <header class="page-head" id="{{ t.id }}-overview">
-  <p class="stage"><span class="num">{{ t.number }}</span></p>
-  <h1>{{ t.name }}</h1>
-  <p class="subtitle">{{ t.subtitle }}</p>
-  <p class="keywords">{{ t.keywords | join: " · " }}</p>
+  <p class="stage"><span class="num">{{ t.number }}</span> · {{ t.name }}</p>
+  <h1>{{ t.subtitle }}</h1>
+  <p class="keywords">{% for k in t.keywords %}<span>{{ k }}</span>{% endfor %}</p>
   <p class="tagline">{{ t.challenge }}</p>
   <p>{{ t.overview }}</p>
 </header>

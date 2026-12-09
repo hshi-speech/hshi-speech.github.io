@@ -3,28 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.className = 'js';</script>
+  <script>
+    (function (d) {
+      d.className = 'js';
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t); } catch (e) {}
+    })(document.documentElement);
+  </script>
   {% seo %}
+  <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <a class="wordmark" href="{{ '/' | relative_url }}">Hao Shi <span lang="zh">史 昊</span></a>
-    <nav aria-label="Main">
-      {% for item in site.data.nav %}
-      <a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.nav_parent == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
-      {% endfor %}
-    </nav>
+    <div class="masthead-right">
+      <nav aria-label="Main">
+        {% for item in site.data.nav %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.nav_parent == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
   </header>
-  <main id="main">
+  <main id="main"{% if page.main_class %} class="{{ page.main_class }}"{% endif %}>
     {{ content }}
   </main>
   <footer class="colophon">
-    <span>© {{ site.time | date: '%Y' }} Hao Shi</span>
-    <span><a href="mailto:hshi@ieee.org">hshi@ieee.org</a></span>
-    <span>Updated {{ site.time | date: '%B %Y' }}</span>
+    <span>© {{ site.time | date: '%Y' }} Hao Shi · Updated {{ site.time | date: '%B %Y' }}</span>
+    <span class="links"><a href="mailto:hshi@ieee.org">hshi@ieee.org</a><a href="https://scholar.google.com/citations?user=DclFbLwAAAAJ">Google Scholar</a><a href="https://github.com/hshi-speech">GitHub</a><a href="https://huggingface.co/hshispeech">Hugging Face</a><a href="https://www.linkedin.com/in/hao-shi-29300b1b2/">LinkedIn</a><a href="https://www.researchgate.net/profile/Hao-Shi-28">ResearchGate</a></span>
   </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
