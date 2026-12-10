@@ -3,5 +3,5 @@
   {%- assign ref = site.data.publications | where: "id", ref_id | first -%}
   {%- assign ref_lead = ref.authors | split: ", " | first -%}
   {%- unless forloop.first %}; {% endunless -%}
-  <a href="{{ '/publications/' | relative_url }}#{{ ref.id }}">{{ ref.venue }} {{ ref.year }}</a>{% if ref_lead != "Hao Shi" %} (co-author){% endif %}
+  <a href="{{ '/publications/' | relative_url }}#{{ ref.id }}">{{ ref.venue }} {{ ref.year }}</a>{% if ref_lead != "Hao Shi" %}{% unless include.plain %} (co-author){% endunless %}{% endif %}
 {%- endfor -%}

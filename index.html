@@ -9,7 +9,7 @@ description: "Hao Shi is a Research Scientist at Shanda AI Research Tokyo, worki
     <h1>Hao Shi <span lang="zh">史 昊</span></h1>
     <p class="position"><b>Research Scientist</b> · Shanda AI Research Tokyo</p>
     <p class="hero-statement">I build speech models that stay faithful to what was actually said: in noise, when several people talk at once, and when a language model would rather write something more plausible.</p>
-    <p>My work spans <a href="{{ '/research/robust/' | relative_url }}">robust speech processing</a>, <a href="{{ '/research/attribution/' | relative_url }}">multi-talker ASR</a>, and <a href="{{ '/research/grounded/' | relative_url }}">speech-language modeling</a>, recently with a focus on Japanese ASR and TTS. I received my Ph.D. in Informatics from Kyoto University in 2024 and was previously at SB Intuitions.</p>
+    <p>My work spans <a href="{{ '/research/' | relative_url }}#robust">robust speech processing</a>, <a href="{{ '/research/' | relative_url }}#attribution">multi-talker ASR</a>, and <a href="{{ '/research/' | relative_url }}#grounded">speech-language modeling</a>, recently with a focus on Japanese ASR and TTS. I received my Ph.D. in Informatics from Kyoto University in 2024 and was previously at SB Intuitions.</p>
     <p class="hero-links">
       <a class="primary" href="mailto:hshi@ieee.org">Email</a><a href="{{ '/files/CV_hshi.pdf' | relative_url }}">CV</a><a href="https://scholar.google.com/citations?user=DclFbLwAAAAJ">Google Scholar</a><a href="https://github.com/hshi-speech">GitHub</a><a href="https://huggingface.co/hshispeech">Hugging Face</a><a href="https://www.linkedin.com/in/hao-shi-29300b1b2/">LinkedIn</a>
     </p>
@@ -33,14 +33,13 @@ description: "Hao Shi is a Research Scientist at Shanda AI Research Tokyo, worki
   <div class="section-head"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">Research overview</a></div>
   <ol class="themes">
     {%- for t in site.data.research.themes %}
-    {%- assign tp = site.data.publications | where_exp: "p", "p.themes contains t.id" %}
     <li>
-      <a class="card" href="{{ '/research/' | relative_url }}{{ t.id }}/">
+      <a class="card" href="{{ '/research/' | relative_url }}#{{ t.id }}">
         <span class="num">{{ t.number }}</span>
-        <h3>{{ t.subtitle }}</h3>
-        <p class="subtitle">{{ t.name }}</p>
+        <h3>{{ t.name }}</h3>
+        <p class="subtitle">{{ t.keywords | join: " · " }}</p>
         <p>{{ t.tagline }}</p>
-        <p class="card-foot"><span>{{ tp.size }} papers</span><b>Explore →</b></p>
+        <p class="card-foot"><b>Read more →</b></p>
       </a>
     </li>
     {%- endfor %}
@@ -56,7 +55,7 @@ description: "Hao Shi is a Research Scientist at Shanda AI Research Tokyo, worki
     {%- for h in picks %}
     {%- assign p = site.data.publications | where: "id", h.papers[0] | first %}
     {%- assign shown = shown | append: " " | append: p.id %}
-    {% include paper.html p=p compact=true lead=h.text tag=t.subtitle project=h.project %}
+    {% include paper.html p=p compact=true lead=h.text tag=t.name project=h.project %}
     {%- endfor %}
     {%- endfor %}
   </div>

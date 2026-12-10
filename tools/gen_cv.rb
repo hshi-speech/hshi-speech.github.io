@@ -1,0 +1,181 @@
+# Generates the LaTeX CV from the website data, so the CV and the site cannot drift apart.
+#   ruby tools/gen_cv.rb [output.tex]      (default: ../CV_hshi/main_v2.tex)
+# Sources: _data/profile.yml, _data/publications.yml, tools/cv_preamble.tex.
+require "yaml"
+
+repo = File.expand_path("..", __dir__)
+out  = ARGV[0] || File.expand_path("../CV_hshi/main_v2.tex", repo)
+pubs = YAML.load_file(File.join(repo, "_data/publications.yml"))
+prof = YAML.load_file(File.join(repo, "_data/profile.yml"))
+
+def tex(s)
+  s.to_s.gsub("&", "\\\\&").gsub("%", "\\%").gsub("#", "\\#").gsub("_", "\\_")
+   .gsub(" – ", "--").gsub("–", "--").gsub("×", "$\\times$")
+end
+
+def authors(p)
+  a = p["authors"].split(", ").map { |n| n == "Hao Shi" ? "\\me" : tex(n) }
+  a.size > 1 ? a[0..-2].join(", ") + ", and " + a[-1] : a[0]
+end
+
+def venue(p)
+  v = p["venue_full"]
+  return "#{tex(v)}, #{p["year"]}" if p["type"] == "preprint"
+  return "in \\emph{#{tex($1)}}, #{p["year"]}, to appear" if v =~ /\A(.*?)\s*\(to appear\)\z/
+  name, rest = v.split(/, (?=vol\.|no\.|pp\.)/, 2)
+  s = "\\emph{#{tex(name)}}"
+  s = "in " + s if name.start_with?("Proc.")
+  s += ", #{tex(rest)}" if rest
+  "#{s}, #{p["year"]}"
+end
+
+# Keys: [J5] .. [J1], [C30] .. [C1], [P5] .. [P1], newest first.
+KEYS = {}
+lists = {}
+{ "journal" => "J", "conference" => "C", "preprint" => "P" }.each do |type, letter|
+  ps = pubs.select { |p| p["type"] == type }
+  lists[type] = ps.each_with_index.map do |p, i|
+    key = KEYS[p["id"]] = "#{letter}#{ps.size - i}"
+    "\\item[{\\pubkey{#{key}}}] #{p["selected"] ? "\\rep " : ""}#{authors(p)},\n``#{tex(p["title"])},''\n#{venue(p)}."
+  end.join("\n\n")
+end
+
+# "text {id} {id2}; more {id3}" -> "text [C26, C29]; more [P3]"
+def cite(s)
+  tex(s).gsub(/\{([^}]+)\}(?:\s*\{[^}]+\})*/) do |m|
+    ids = m.scan(/\{([^}]+)\}/).flatten.map { |i| i.gsub("\\_", "_") }
+    "[" + ids.map { |i| KEYS.fetch(i) { abort "unknown paper id: #{i}" } }.join(", ") + "]"
+  end
+end
+
+def entry(label, body) = "\\serviceentry{#{tex(label)}}{#{body}}"
+
+edu = prof["education"].map do |e|
+  detail = []
+  detail << "#{tex(e["lab"])}." if e["lab"]
+  detail << "Thesis: \\href{#{e["thesis_url"]}}{\\emph{#{tex(e["thesis"])}}}." if e["thesis"]
+  "\\cventry{#{tex(e["date"])}}{#{tex(e["title"])}}{#{tex([e["dept"], e["org"]].compact.join(", "))}}{#{tex(e["place"])}}{#{detail.join(" ")}}"
+end.join("\n")
+
+exp = prof["experience"].map do |e|
+  detail = tex(e["note"]) + "." + (e["cv_note"] ? " " + cite(e["cv_note"]) : "")
+  "\\cventry{#{tex(e["date"])}}{#{tex(e["title"])}}{#{tex(e["org"])}}{#{tex(e["place"])}}{#{detail}}"
+end.join("\n")
+
+service = prof["service"].map do |s|
+  rows = s["items"].map do |i|
+    t = i["role"] ? "\\textbf{#{tex(i["role"])}}, #{tex(i["text"])}" : tex(i["text"])
+    t += ": ``#{tex(i["quoted"])}''" if i["quoted"]
+    t + (t.end_with?("''") ? "" : ".")
+  end
+  entry(s["label"], rows.join("\\par\\smallskip\n"))
+end.join("\n")
+service = service.gsub("''\\par", ".''\\par").gsub(/''\}$/, ".''}")
+
+mentoring = entry("Students", prof["mentoring"].map do |m|
+  joint = m["papers"] ? " (joint work: [#{m["papers"].map { |i| KEYS.fetch(i) }.join(", ")}])" : ""
+  "#{tex(m["name"])}, #{tex(m["affiliation"])}#{joint}."
+end.join("\\par\n"))
+
+honors = prof["honors"].map do |h|
+  years = h["date"].scan(/\d{4}/).uniq.join("--")
+  entry(years, "#{tex(h["text"])}, #{tex(h["date"])}.")
+end.join("\n")
+
+software = prof["cv_software"].map do |s|
+  links = s["links"].map { |l| "\\href{#{l["url"]}}{#{tex(l["label"])}}" }.join(", ")
+  entry(s["label"], "#{cite(s["text"])} #{links}.")
+end.join("\n")
+
+n      = pubs.size
+count  = ->(t) { pubs.count { |p| p["type"] == t } }
+first  = pubs.count { |p| p["authors"].start_with?("Hao Shi") }
+firstj = pubs.count { |p| p["type"] == "journal" && p["authors"].start_with?("Hao Shi") }
+
+doc = [File.read(File.join(__dir__, "cv_preamble.tex")), <<~'HEAD', <<~BODY].join
+  \begin{document}
+  \color{ink}
+
+  \begin{minipage}[t]{0.56\textwidth}
+  \vspace{0pt}
+  {\fontsize{28}{31}\selectfont\bfseries\color{ink} Hao Shi}\\[0.30em]
+  {\large\color{navy} Research Scientist, Ph.D.}\\[0.22em]
+  {\normalsize Shanda AI Research Tokyo \,$\cdot$\, Tokyo, Japan}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.42\textwidth}
+  \vspace{0pt}
+  \raggedleft
+  {\small
+  \href{mailto:hshi@ieee.org}{hshi@ieee.org}\\[0.22em]
+  \href{https://hshi-speech.github.io}{hshi-speech.github.io}\\[0.22em]
+  \href{https://scholar.google.com/citations?user=DclFbLwAAAAJ}{Google Scholar} \,$\cdot$\,
+  \href{https://github.com/hshi-speech}{GitHub} \,$\cdot$\,
+  \href{https://huggingface.co/hshispeech}{Hugging Face}
+  }
+  \end{minipage}
+
+  \vspace{0.78em}
+  {\color{blue}\rule{0.15\textwidth}{1.0pt}%
+  \color{line}\rule{0.85\textwidth}{0.35pt}}
+
+HEAD
+  \\section{Research Interests}
+  #{tex(prof["statement"])}
+  #{tex(prof["statement_goal"])}
+
+  \\section{Education}
+  #{edu}
+
+  \\section{Research Appointments}
+  #{exp}
+
+  \\section{Professional Service}
+  #{service}
+
+  \\section{Mentoring}
+  #{mentoring}
+
+  \\section{Fellowships and Honors}
+  #{honors}
+
+  \\section{Open-Source Software and Models}
+  #{software}
+
+  \\section{Languages}
+  #{tex(prof["languages"])}.
+
+  % Heading, summary and the journal list are kept in one box so the heading never sits alone.
+  \\par\\vspace{1.05em}\\noindent\\begin{minipage}{\\textwidth}
+  \\section{Publications}
+  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints; first author of #{first}. \\rep marks representative work.\\par}
+  \\small
+  \\pubgroup{Journal Articles}
+  \\begin{publist}
+  #{lists["journal"]}
+  \\end{publist}
+  \\end{minipage}\\par
+  \\small
+
+  \\pubgroup{Conference Papers}
+  \\begin{publist}
+  #{lists["conference"]}
+  \\end{publist}
+
+  \\pubgroup{Preprints and Technical Reports}
+  \\begin{publist}
+  #{lists["preprint"]}
+  \\end{publist}
+
+  \\pubgroup{Under Review}
+  \\begin{publist}
+  \\item[{\\pubkey{U1}}] \\me, Yuan Gao, Zhaoheng Ni, Junyi Peng, Gongping Huang, Yu Tsao, and Xugang Lu,
+  ``Grounded Decoding for Autoregressive Speech Enhancement via Adaptive Code-Space Grounding and Local LLM Refinement,''
+  submitted to \\emph{IEEE Transactions on Audio, Speech and Language Processing}.
+  \\end{publist}
+
+  \\end{document}
+BODY
+
+File.write(out, doc)
+puts "wrote #{out} (#{n} papers)"

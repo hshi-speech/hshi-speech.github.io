@@ -1,21 +1,16 @@
-# Research content and the shared taxonomy. /research/ shows the overview; /research/<id>/ each direction.
-# Taxonomy: `name` and `subtitle` are the full direction, used in headings and page titles.
-# `short` is the label for navigation and topic filters only. `id` is a stable key for URLs and for
-# `themes` in publications.yml.
+# Research content and the shared taxonomy, shown on /research/ (one page, one section per direction).
+# `name` is the direction's name everywhere; `short` is the label for navigation and topic filters.
+# `id` is a stable key for anchors (/research/#<id>) and for `themes` in publications.yml.
 # The Publications page stays the single source for paper metadata: papers are referenced by id only.
 #
-# Writing rules:
-# - evolution (or strands): what each study did, what limitation it addressed, what it showed. An
-#   optional one-sentence `finding` is shown by default, with `text` and papers behind a disclosure. Each
-#   paper's result appears here once. Do not imply that one paper builds on another unless a paper
-#   says so; mark approaches that run alongside the others with `relation`.
-#   `evolution_title` renames the section. Use `strands` when the work is not chronological.
-# - insights: two or three points that emerge across papers, worded as readings, not as paper summaries.
+# Per direction:
+# - challenge, overview: the question and a short paragraph, always visible.
+# - highlights: two or three demonstrated results, always visible. `representative: true` also shows
+#   one on the home page; `project` adds a project link there.
 # - open_questions: unresolved problems, as questions. Not results, and not claims about unpublished work.
-# - highlights: two or three demonstrated results for the overview. `representative: true` also shows
-#   one on the home page, so choose them by the strength of the work, not one per direction by default.
-#   `project` adds a project link there.
-# - papers: the short representative list (two to four papers).
+# - questions, evolution (or strands), insights: the longer account, behind "How this work developed".
+#   Each paper's result appears there once. Do not imply that one paper builds on another unless a
+#   paper says so; mark approaches that run alongside the others with `relation`.
 intro: "I work on a recurring problem in speech systems: the information a model needs is in the signal, but it can be lost or overridden on the way to the output. Noise and reverberation corrupt it, overlapping talkers entangle it, and learned priors can replace it with something plausible."
 goal: "A common goal runs through this work: maintaining reliable correspondence between acoustic observations and model outputs as speech scenes and model priors become increasingly complex."
 connection:
@@ -25,9 +20,8 @@ connection:
 themes:
   - id: robust
     number: "01"
-    name: "Reliable Perception"
+    name: "Robust Speech Processing"
     short: "Robust Speech"
-    subtitle: "Robust Speech Processing"
     tagline: "Recover reliable speech evidence from noisy, reverberant, and otherwise degraded observations."
     challenge: "How can reliable acoustic evidence be recovered from noisy, reverberant, and degraded speech?"
     keywords: [Speech Enhancement, Noise-Robust ASR, Dereverberation]
@@ -85,9 +79,8 @@ themes:
     papers: [trans2025_shi, taslp-2024-shi, interspeech-2024-shi, icassp-2024-shi]
   - id: attribution
     number: "02"
-    name: "Evidence Attribution"
+    name: "Multi-Talker & Speaker-Grounded Speech"
     short: "Multi-Talker"
-    subtitle: "Multi-Talker & Speaker-Grounded Speech"
     tagline: "Understand what was said, who said it, and which acoustic evidence belongs to which source in overlapping speech scenes."
     challenge: "How can speech models distinguish, attribute, and preserve acoustic evidence from overlapping speakers?"
     keywords: [Multi-Talker ASR, Speaker Grounding, Separation / TSE]
@@ -139,9 +132,8 @@ themes:
     papers: [2026-taslp-shi, 2026_interspeech_shi, asru-2025-shi, slt-2024-shi]
   - id: grounded
     number: "03"
-    name: "Speech–Language Alignment & Grounding"
+    name: "Speech-Language Modeling"
     short: "Speech-Language"
-    subtitle: "Speech-Language Modeling"
     tagline: "Use linguistic knowledge in speech and language models while preserving pronunciation, spoken-language properties, and acoustic fidelity."
     challenge: "How can speech and language models exploit linguistic knowledge while preserving pronunciation, spoken-language properties, and acoustic fidelity?"
     keywords: [Pronunciation-Aware ASR, Speech Language Models, Speech Generation]
@@ -175,7 +167,7 @@ themes:
             papers: [report-2026-liu]
           - when: "Related"
             title: "LLM priors in multi-talker recognition"
-            text: "The LLM-based multi-talker papers also belong here, because they test the tension between linguistic priors and acoustic evidence most directly. They are described under Evidence Attribution."
+            text: "The LLM-based multi-talker papers also belong here, because they test the tension between linguistic priors and acoustic evidence most directly. They are described under Multi-Talker & Speaker-Grounded Speech."
             papers: [asru-2025-shi, 2026-taslp-shi, 2026_interspeech_shi]
       - title: "Spoken-Language Adaptation"
         intro: "How models built on written language adapt to the way language is spoken. This work does not address acoustic grounding directly."

@@ -1,8 +1,21 @@
 ---
-layout: research-theme
-title: "Multi-Talker & Speaker-Grounded Speech"
+layout: null
 permalink: /research/attribution/
-theme: attribution
-nav_parent: /research/
-description: "Multi-talker and speaker-grounded speech research by Hao Shi, with research questions, progression, and key insights."
+sitemap: false
 ---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research | Hao Shi</title>
+<link rel="canonical" href="{{ '/research/' | absolute_url }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ '/research/' | relative_url }}#attribution">
+<script>
+  // Each direction used to have its own page; it is now a section of /research/.
+  var h = location.hash;
+  location.replace("{{ '/research/' | relative_url }}" + (h && h !== "#attribution-overview" ? h : "#attribution"));
+</script>
+</head>
+<body><p><a href="{{ '/research/' | relative_url }}#attribution">This page has moved to the Research page.</a></p></body>
+</html>

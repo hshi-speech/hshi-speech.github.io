@@ -441,3 +441,20 @@ a.thumb { cursor: pointer; }
   .subnav, .theme-toggle, .filters { display: none; }
   .with-subnav { display: block; }
 }
+
+/* Research: one page, one section per direction */
+.research-page .page-head > p:not(.lede) { max-width: 46em; margin-top: .8em; }
+.research-page .topic > p { max-width: 46em; }
+.research-page .topic .also { margin-top: 26px; }
+.research-page .topic .part { margin-top: 26px; border-bottom: 1px solid var(--line); }
+.research-page .topic > .more { margin-top: 1.1rem; }
+.part-body { padding: 0 0 18px 18px; font-size: .95rem; }
+.part-body > .also:first-child { margin-top: 6px; }
+.part-body ol, .part-body > ul { margin: 0 0 .6em; padding-left: 20px; }
+.part-body li + li { margin-top: 6px; }
+.part-body ol > li::marker { color: var(--mark); font-weight: 600; font-size: .9em; }
+.part-body .evolution { list-style: none; padding: 0; margin: 0; }
+.part-body .evolution li + li { margin-top: 0; }
+.evolution h5 { font: 600 1rem/1.4 var(--sans); color: var(--ink); margin: 0 0 3px; }
+#connection > p { max-width: 46em; }
+.page-head .hero-links { margin-top: 1.2em; }

@@ -1,50 +1,67 @@
 ---
 layout: default
-title: Profile
+title: CV
 permalink: /profile/
-description: "Experience, education, academic service, and honors of Hao Shi."
+description: "Curriculum vitae of Hao Shi: education, research appointments, professional service, mentoring, and honors."
 ---
 {%- assign pr = site.data.profile %}
 <div class="with-subnav">
 {% include subnav.html kind="profile" %}
 <div class="page-main">
 <header class="page-head">
-  <h1>Profile</h1>
-  <p class="lede"><a href="{{ '/files/CV_hshi.pdf' | relative_url }}">Download CV (PDF)</a> · <a href="{{ '/files/short_bio.txt' | relative_url }}">Short bio</a></p>
+  <h1>Curriculum Vitae</h1>
+  <p class="lede">{{ pr.statement }}</p>
+  <p class="hero-links"><a class="primary" href="{{ '/files/CV_hshi.pdf' | relative_url }}">Download CV (PDF)</a><a href="{{ '/files/short_bio.txt' | relative_url }}">Short bio</a><a href="{{ '/publications/' | relative_url }}">Publications</a></p>
 </header>
-
-<section id="experience">
-  <h2>Experience</h2>
-  <dl class="timeline">
-    {%- for e in pr.experience %}
-    <dt>{{ e.date }}</dt>
-    <dd><strong>{{ e.title }}</strong><br>{{ e.org }}<br><span class="muted">{{ e.note }}</span></dd>
-    {%- endfor %}
-  </dl>
-</section>
 
 <section id="education">
   <h2>Education</h2>
   <dl class="timeline">
     {%- for e in pr.education %}
     <dt>{{ e.date }}</dt>
-    <dd><strong>{{ e.title }}</strong><br>{{ e.org }}{% if e.note %}, <a href="{{ e.org_url }}">{{ e.note }}</a>{% endif %}{% if e.thesis %}<br><span class="muted">Thesis: <a href="{{ e.thesis_url }}">{{ e.thesis }}</a></span>{% endif %}</dd>
+    <dd><strong>{{ e.title }}</strong><br>{% if e.dept %}{{ e.dept }}, {% endif %}{{ e.org }} · {{ e.place }}{% if e.lab %}<br><span class="muted"><a href="{{ e.lab_url }}">{{ e.lab }}</a></span>{% endif %}{% if e.thesis %}<br><span class="muted">Thesis: <a href="{{ e.thesis_url }}">{{ e.thesis }}</a></span>{% endif %}</dd>
+    {%- endfor %}
+  </dl>
+</section>
+
+<section id="experience">
+  <h2>Research Appointments</h2>
+  <dl class="timeline">
+    {%- for e in pr.experience %}
+    <dt>{{ e.date }}</dt>
+    <dd><strong>{{ e.title }}</strong><br>{{ e.org }} · {{ e.place }}<br><span class="muted">{{ e.note }}</span></dd>
     {%- endfor %}
   </dl>
 </section>
 
 <section id="service">
-  <h2>Academic Service</h2>
+  <h2>Professional Service</h2>
   <dl class="timeline">
     {%- for s in pr.service %}
     <dt>{{ s.label }}</dt>
-    <dd>{% for i in s.items %}{{ i }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+    <dd>
+      {%- for i in s.items %}
+      {%- if i.role %}<strong>{{ i.role }}</strong>, {% endif %}{{ i.text }}{% if i.quoted %}: <a href="{{ i.url }}">“{{ i.quoted }}”</a>{% endif %}{% unless forloop.last %}<br>{% endunless %}
+      {%- endfor %}
+    </dd>
     {%- endfor %}
   </dl>
 </section>
 
+<section id="mentoring">
+  <h2>Mentoring</h2>
+  <dl class="timeline">
+    <dt>Students</dt>
+    <dd>
+      {%- for m in pr.mentoring %}
+      {{ m.name }}, {{ m.affiliation }}{% if m.papers %} <span class="refs">(joint work: {% include paper-refs.html ids=m.papers plain=true %})</span>{% endif %}{% unless forloop.last %}<br>{% endunless %}
+      {%- endfor %}
+    </dd>
+  </dl>
+</section>
+
 <section id="honors">
-  <h2>Honors</h2>
+  <h2>Fellowships and Honors</h2>
   <dl class="timeline">
     {%- for h in pr.honors %}
     <dt>{{ h.date }}</dt>

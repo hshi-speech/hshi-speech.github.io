@@ -1,58 +1,125 @@
-experience:
-  - date: "2026.04 – Present"
-    title: "Research Scientist"
-    org: "Shanda AI Research Tokyo, Shanda Group Corp · Tokyo, Japan"
-    note: "Speech recognition, generation, and grounded speech models"
-  - date: "2025.04 – 2026.03"
-    title: "Research Scientist"
-    org: "SB Intuitions, SoftBank · Tokyo, Japan"
-    note: "Speech-to-speech modeling and spoken interaction"
-  - date: "2024.10 – 2025.03"
-    title: "Researcher"
-    org: "Kyoto University · Kyoto, Japan"
-    note: "Multi-talker ASR and speaker-aware speech processing"
-  - date: "2023.08 – 2023.09"
-    title: "Research Intern"
-    org: "NTT Communication Science Laboratories · Keihanna, Japan"
-    note: "Deterministic and diffusion speech enhancement, system fusion"
-  - date: "2023.01 – 2023.03"
-    title: "Research Intern"
-    org: "Sony R&D · Tokyo, Japan"
-    note: "Diffusion-based speech enhancement"
+# Single source for the CV page (/profile/) and the PDF CV (tools/gen_cv.rb).
+# Paper ids come from publications.yml. In `cv_note` and `cv_software`, write {paper-id} to cite a
+# paper: the PDF turns it into its key, such as [J5]. These two fields are used by the PDF only.
+
+statement: "Speech enhancement and noise-robust speech recognition; multi-talker speech recognition and speaker attribution; speech language models, including pronunciation-aware Japanese ASR and TTS."
+statement_goal: "My work asks how speech models can use strong learned priors while staying faithful to the acoustic evidence: recovering speech from noise, attributing it to the right talker, and preserving how it was actually pronounced."
+
 education:
   - date: "2021.04 – 2024.09"
     title: "Ph.D. in Informatics"
     org: "Kyoto University"
-    org_url: "http://sap.ist.i.kyoto-u.ac.jp/"
-    note: "Speech and Audio Processing Lab."
+    dept: "Graduate School of Informatics"
+    place: "Kyoto, Japan"
+    lab: "Speech and Audio Processing Laboratory"
+    lab_url: "http://sap.ist.i.kyoto-u.ac.jp/"
     thesis: "Speech Enhancement Using Spectrogram Feature Fusion for Noise Robust Speech Recognition"
     thesis_url: "https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/292840/1/djohk00889.pdf"
   - date: "2018.09 – 2021.01"
     title: "M.Sc. in Computer Science and Technology"
     org: "Tianjin University"
+    dept: "College of Intelligence and Computing"
+    place: "Tianjin, China"
   - date: "2014.09 – 2018.06"
     title: "B.Sc. in Computer Science and Technology"
     org: "Southwest Jiaotong University"
+    dept: "School of Information Science and Technology"
+    place: "Sichuan, China"
+
+experience:
+  - date: "2026.04 – Present"
+    title: "Research Scientist"
+    org: "Shanda AI Research Tokyo, Shanda Group Corp"
+    place: "Tokyo, Japan"
+    note: "Speech recognition, generation, and grounded speech models"
+    cv_note: "Released Ruby-ASR, a Japanese ASR model that recognizes orthography and lexical reading jointly {2026-shi-ruby}."
+  - date: "2025.04 – 2026.03"
+    title: "Research Scientist"
+    org: "SB Intuitions, SoftBank"
+    place: "Tokyo, Japan"
+    note: "Speech-to-speech modeling and spoken interaction"
+    cv_note: "LLM-based multi-talker ASR {asru-2025-shi} {2026_interspeech_shi}; co-author of work on Japanese SpeechLLMs, dialect robustness, TTS, and streaming translation {2026_interspeech_mengjie} {asru_2025_mizumoto} {report-2026-liu} {eacl-2027-koshkin}."
+  - date: "2024.10 – 2025.03"
+    title: "Researcher"
+    org: "Kyoto University"
+    place: "Kyoto, Japan"
+    note: "Multi-talker ASR and speaker-aware speech processing"
+  - date: "2023.08 – 2023.09"
+    title: "Research Intern"
+    org: "NTT Communication Science Laboratories"
+    place: "Keihanna, Japan"
+    note: "Deterministic and diffusion speech enhancement, system fusion"
+    cv_note: "Ensemble inference for diffusion-based enhancement {hscma-2024-shi}."
+  - date: "2023.01 – 2023.03"
+    title: "Research Intern"
+    org: "Sony R&D"
+    place: "Tokyo, Japan"
+    note: "Diffusion-based speech enhancement"
+    cv_note: "Joint generative and predictive decoders {icassp-2024-shi}."
+
+# Each item: role (shown in bold), text, and optionally a quoted title with its url.
 service:
   - label: "Committees"
     items:
-      - 'Elected Member, APSIPA Speech and Language Processing Technical Committee (SLP-TC) <span class="muted">(2027–2029)</span>'
+      - role: "Elected Member"
+        text: "APSIPA Speech and Language Processing Technical Committee (SLP-TC), 2027–2029"
   - label: "Organizing"
     items:
-      - 'Special Session Organizer, ICASSP 2027: <a href="https://hshi-speech.github.io/ICASSP-2027-Special-Session/">“Speaker Grounding in Speech LLMs: Recognition, Attribution, and Understanding in Multi-Talker Scenes”</a> <span class="muted">(upcoming)</span>'
-      - 'Challenge Organizer, ICASSP 2026: <a href="https://aslp-lab.github.io/Automatic-Song-Aesthetics-Evaluation-Challenge/">“Automatic Song Aesthetics Evaluation Challenge”</a> <span class="muted">(completed)</span>'
+      - role: "Special Session Organizer"
+        text: "ICASSP 2027"
+        quoted: "Speaker Grounding in Speech LLMs: Recognition, Attribution, and Understanding in Multi-Talker Scenes"
+        url: "https://hshi-speech.github.io/ICASSP-2027-Special-Session/"
+      - role: "Challenge Organizer"
+        text: "ICASSP 2026"
+        quoted: "Automatic Song Aesthetics Evaluation Challenge"
+        url: "https://aslp-lab.github.io/Automatic-Song-Aesthetics-Evaluation-Challenge/"
   - label: "Chairing"
     items:
-      - 'Session Chair, ICASSP 2026 <span class="muted">(completed)</span>'
+      - role: "Session Chair"
+        text: "ICASSP 2026"
   - label: "Reviewing"
     items:
-      - "Journals: IEEE Trans. ASLP, Speech Communication, IEEE Signal Processing Letters"
-      - "Conferences and workshops: ICASSP, INTERSPEECH, ASRU, SLT, WASPAA, APSIPA ASC, IJCNN"
+      - text: "IEEE TASLP, Speech Communication, IEEE SPL; ICASSP, INTERSPEECH, ASRU, SLT, WASPAA, APSIPA ASC, IJCNN"
   - label: "Membership"
     items:
-      - "IEEE Member, ISCA Member"
+      - text: "IEEE Member, ISCA Member"
+
+mentoring:
+  - name: "Xuanjun Chen"
+    affiliation: "National Taiwan University"
+    papers: [2026-shi-ruby, 2026-chen-agentictts]
+  - name: "Ting Zou"
+    affiliation: "Wuhan University"
+  - name: "Jiahui Zhao"
+    affiliation: "Tianjin University"
+    papers: [icassp-2025-zhao]
+
 honors:
   - date: "2022.04 – 2024.03"
     text: "Fellowship, Japan Science and Technology Agency (JST)"
+
 languages: "Chinese (native), English (fluent)"
 hobbies: "Travelling, piano"
+
+# PDF only: the Open-Source Software and Models section.
+cv_software:
+  - label: "Ruby-ASR"
+    text: "Japanese ASR with reading-aware output: kana morae and transcripts with inline furigana {2026-shi-ruby}."
+    links:
+      - { label: "Code", url: "https://github.com/hshi-speech/Ruby-ASR-1.7B" }
+      - { label: "model", url: "https://huggingface.co/hshispeech/Ruby-ASR-1.7B" }
+  - label: "Multi-Talker"
+    text: "LLM-based multi-talker ASR with serialized output training {slt-2024-shi} {asru-2025-shi} and serialized acoustic memory {2026-taslp-shi}."
+    links:
+      - { label: "Code", url: "https://github.com/hshi-speech/Multi-talker-ASR-with-LLMs" }
+      - { label: "code", url: "https://github.com/hshi-speech/grounded-multitalker-asr" }
+  - label: "Diffusion SE"
+    text: "Diffusion-based speech enhancement with deterministic conditions {trans2025_shi}."
+    links:
+      - { label: "Code", url: "https://github.com/hshi-speech/Repair-Diffusion" }
+  - label: "Sarashina-TTS"
+    text: "Co-author. Japanese LLM-based TTS with the Joyo Kanji Yomi Benchmark and the Kana Whisper evaluation model {report-2026-liu}."
+    links:
+      - { label: "Code", url: "https://github.com/sbintuitions/sarashina2.2-tts" }
+      - { label: "model", url: "https://huggingface.co/sbintuitions/sarashina2.2-tts" }
+      - { label: "benchmark", url: "https://github.com/sbintuitions/JoyoKanji-Yomi-Benchmark" }

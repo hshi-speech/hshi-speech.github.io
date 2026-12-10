@@ -1,8 +1,21 @@
 ---
-layout: research-theme
-title: "Robust Speech Processing"
+layout: null
 permalink: /research/robust/
-theme: robust
-nav_parent: /research/
-description: "Robust speech processing research by Hao Shi, with research questions, evolution, and key insights."
+sitemap: false
 ---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research | Hao Shi</title>
+<link rel="canonical" href="{{ '/research/' | absolute_url }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ '/research/' | relative_url }}#robust">
+<script>
+  // Each direction used to have its own page; it is now a section of /research/.
+  var h = location.hash;
+  location.replace("{{ '/research/' | relative_url }}" + (h && h !== "#robust-overview" ? h : "#robust"));
+</script>
+</head>
+<body><p><a href="{{ '/research/' | relative_url }}#robust">This page has moved to the Research page.</a></p></body>
+</html>

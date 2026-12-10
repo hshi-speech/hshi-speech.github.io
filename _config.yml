@@ -7,6 +7,20 @@ author:
   name: "Hao Shi"
   email: "hshi@ieee.org"
 
+# Link previews and search results (jekyll-seo-tag)
+social:
+  name: "Hao Shi"
+  links:
+    - "https://scholar.google.com/citations?user=DclFbLwAAAAJ"
+    - "https://github.com/hshi-speech"
+    - "https://huggingface.co/hshispeech"
+    - "https://www.linkedin.com/in/hao-shi-29300b1b2/"
+twitter:
+  card: summary_large_image
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/og.png }
+
 permalink: pretty
 markdown: kramdown
 plugins:
@@ -19,3 +33,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - tools

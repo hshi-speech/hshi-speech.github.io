@@ -1,8 +1,21 @@
 ---
-layout: research-theme
-title: "Speech-Language Modeling"
+layout: null
 permalink: /research/grounded/
-theme: grounded
-nav_parent: /research/
-description: "Speech-language modeling research by Hao Shi, covering pronunciation, spoken-language adaptation, and speech generation."
+sitemap: false
 ---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research | Hao Shi</title>
+<link rel="canonical" href="{{ '/research/' | absolute_url }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ '/research/' | relative_url }}#grounded">
+<script>
+  // Each direction used to have its own page; it is now a section of /research/.
+  var h = location.hash;
+  location.replace("{{ '/research/' | relative_url }}" + (h && h !== "#grounded-overview" ? h : "#grounded"));
+</script>
+</head>
+<body><p><a href="{{ '/research/' | relative_url }}#grounded">This page has moved to the Research page.</a></p></body>
+</html>

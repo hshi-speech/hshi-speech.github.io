@@ -2,26 +2,15 @@
 {%- assign pubs = site.data.publications -%}
 <nav class="subnav" aria-label="Sections on this page">
   <details class="subnav-box" open>
-    <summary>{% if include.kind == "research" %}Research directions{% else %}On this page{% endif %}</summary>
+    <summary>On this page</summary>
     <div class="subnav-body">
       {%- if include.kind == "research" %}
       <ul>
-        <li><a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research overview</a></li>
+        <li><a href="#overview">Overview</a></li>
         {%- for t in site.data.research.themes %}
-        <li>
-          <a href="{{ '/research/' | relative_url }}{{ t.id }}/"{% if page.theme == t.id %} aria-current="page"{% endif %}>{{ t.short }}</a>
-          {%- if page.theme == t.id %}
-          <ul>
-            <li><a href="#{{ t.id }}-overview">Overview</a></li>
-            <li><a href="#{{ t.id }}-questions">Research Questions</a></li>
-            <li><a href="#{{ t.id }}-evolution">{{ t.evolution_title | default: "Research Evolution" }}</a></li>
-            <li><a href="#{{ t.id }}-insights">Key Insights</a></li>
-            <li><a href="#{{ t.id }}-open">Open Questions</a></li>
-            <li><a href="#{{ t.id }}-publications">Publications</a></li>
-          </ul>
-          {%- endif %}
-        </li>
+        <li><a href="#{{ t.id }}">{{ t.short }}</a></li>
         {%- endfor %}
+        <li><a href="#connection">How they connect</a></li>
       </ul>
       {%- elsif include.kind == "publications" %}
       <details class="nav-group" open>
@@ -58,9 +47,10 @@
       {%- endfor %}
       {%- elsif include.kind == "profile" %}
       <ul>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="#service">Academic Service</a></li>
+        <li><a href="#experience">Appointments</a></li>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#mentoring">Mentoring</a></li>
         <li><a href="#honors">Honors</a></li>
         <li><a href="#other">Other</a></li>
       </ul>

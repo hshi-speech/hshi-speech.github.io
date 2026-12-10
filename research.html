@@ -2,45 +2,89 @@
 layout: default
 title: Research
 permalink: /research/
-description: "Research directions of Hao Shi: robust speech processing, multi-talker and speaker-grounded speech, and speech-language modeling."
+description: "Research of Hao Shi: robust speech processing, multi-talker and speaker-grounded speech, and speech-language modeling."
 ---
-<script>
-  // Section links from when all directions shared this page.
-  (function () {
-    var m = location.hash.match(/^#(robust|attribution|grounded)-(\w+)$/);
-    if (!m) return;
-    var moved = { motivation: 'overview', approach: 'evolution', contributions: 'insights', ongoing: 'open' };
-    location.replace(location.pathname + m[1] + '/#' + m[1] + '-' + (moved[m[2]] || m[2]));
-  })();
-</script>
+{%- assign R = site.data.research %}
 <div class="with-subnav">
 {% include subnav.html kind="research" %}
-<div class="page-main">
-<header class="page-head">
+<div class="page-main research-page">
+<header class="page-head" id="overview">
   <h1>Research</h1>
-  <p class="lede">{{ site.data.research.intro }}</p>
+  <p class="lede">{{ R.intro }}</p>
+  <p>{{ R.goal }}</p>
 </header>
 
-{%- for t in site.data.research.themes %}
+{%- for t in R.themes %}
+{%- assign theme_papers = site.data.publications | where_exp: "p", "p.themes contains t.id" %}
 <section id="{{ t.id }}" class="topic">
-  <p class="stage"><span class="num">{{ t.number }}</span> · {{ t.name }}</p>
-  <h2><a href="{{ '/research/' | relative_url }}{{ t.id }}/">{{ t.subtitle }}</a></h2>
+  <p class="stage"><span class="num">{{ t.number }}</span></p>
+  <h2>{{ t.name }}</h2>
+  <p class="keywords">{% for k in t.keywords %}<span>{{ k }}</span>{% endfor %}</p>
   <p class="tagline">{{ t.challenge }}</p>
+  <p>{{ t.overview }}</p>
+
+  <h3 class="also">Key results</h3>
   <ul class="highlights">
     {%- for h in t.highlights %}
     <li>{{ h.text }} <span class="refs">{% include paper-refs.html ids=h.papers %}</span></li>
     {%- endfor %}
   </ul>
-  <p class="more"><a href="{{ '/research/' | relative_url }}{{ t.id }}/">Explore this direction</a></p>
+
+  <h3 class="also">Open questions</h3>
+  <ul class="highlights">
+    {%- for q in t.open_questions %}
+    <li>{{ q }}</li>
+    {%- endfor %}
+  </ul>
+  {%- if t.ongoing %}
+  <p class="note">{{ t.ongoing }}</p>
+  {%- endif %}
+
+  <details class="part" id="{{ t.id }}-evolution">
+    <summary>How this work developed</summary>
+    <div class="part-body">
+      <h3 class="also">Research questions</h3>
+      <ol>{% for q in t.questions %}<li>{{ q }}</li>{% endfor %}</ol>
+
+      <h3 class="also">{{ t.evolution_title | default: "Research Evolution" }}</h3>
+      {%- if t.strands %}
+      {%- for st in t.strands %}
+      <h4 class="strand">{{ st.title }}</h4>
+      <p>{{ st.intro }}</p>
+      {% include evolution-list.html items=st.items level=5 %}
+      {%- endfor %}
+      {%- else %}
+      {% include evolution-list.html items=t.evolution level=4 %}
+      {%- endif %}
+      {%- if t.evolution_note %}
+      <p class="note">{{ t.evolution_note }}</p>
+      {%- endif %}
+
+      <h3 class="also">Key insights</h3>
+      <ul>{% for c in t.insights %}<li>{{ c.text }} <span class="refs">{% include paper-refs.html ids=c.papers %}</span></li>{% endfor %}</ul>
+      {%- if t.insights_note %}
+      <p class="note">{{ t.insights_note }}</p>
+      {%- endif %}
+    </div>
+  </details>
+  <p class="more"><a href="{{ '/publications/' | relative_url }}?theme={{ t.id }}">All {{ theme_papers.size }} papers on this topic</a></p>
 </section>
 {%- endfor %}
 
-<details class="part" id="connection">
-  <summary>How the directions connect</summary>
-  {%- for para in site.data.research.connection %}
+<section id="connection">
+  <h2>How the Directions Connect</h2>
+  {%- for para in R.connection %}
   <p>{{ para }}</p>
   {%- endfor %}
-  <p>{{ site.data.research.goal }}</p>
-</details>
+</section>
 </div>
 </div>
+<script>
+  // Section links from when each direction had its own page: fall back to the direction itself.
+  (function () {
+    var m = location.hash.match(/^#(robust|attribution|grounded)-(\w+)$/);
+    if (!m || document.getElementById(location.hash.slice(1))) return;
+    var id = /^(approach|evolution|insights|questions)$/.test(m[2]) ? m[1] + '-evolution' : m[1];
+    history.replaceState(null, '', '#' + id);
+  })();
+</script>

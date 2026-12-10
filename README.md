@@ -10,9 +10,9 @@
 | --- | --- |
 | 论文 | `_data/publications.yml` |
 | News（首页显示最新 5 条，超过后出现 `/news/` 入口） | `_data/news.yml` |
-| 研究方向（总览 `/research/` 与子页面 `/research/<id>/`）；`highlights` 里标 `representative: true` 的条目显示在首页 | `_data/research.yml` |
+| 研究方向（都在 `/research/` 一页，每个方向一节）；`highlights` 里标 `representative: true` 的条目显示在首页 | `_data/research.yml` |
 | 项目 | `_data/projects.yml` |
-| 履历、服务、荣誉 | `_data/profile.yml` |
+| 履历、服务、指导学生、荣誉（网站 CV 页和 PDF 版 CV 共用） | `_data/profile.yml` |
 
 ### 新增一篇论文
 
@@ -42,7 +42,8 @@
 
 **研究方向和项目**
 
-- [ ] 方向的完整名称用 `name` 和 `subtitle`，导航短标签用 `short`，都只在 `_data/research.yml` 改。改名称时，同步 `research/<id>.html` 里的 `title`。
+- [ ] 方向名称用 `name`，导航短标签用 `short`，都只在 `_data/research.yml` 改。
+- [ ] `research/<id>.html` 只是旧网址的跳转页，不用改。
 - [ ] 不要改 `id`，它决定 URL 和筛选链接。
 - [ ] 项目的 `example` 必须来自已发布的真实输出，不要手写。
 
@@ -52,9 +53,35 @@
 - [ ] 推送到 `master` 后，在仓库 Actions 里确认 `pages-build-deployment` 成功。
 - [ ] 打开线上页面，强制刷新后确认改动已生效；改过论文的话，再试一次 Publications 的搜索和主题筛选。
 
+## PDF 版 CV
+
+PDF 版 CV 由 `tools/gen_cv.rb` 从 `_data/profile.yml` 和 `_data/publications.yml` 生成，不要手改生成出来的 `.tex`。
+
+```sh
+ruby tools/gen_cv.rb path/to/main_v2.tex   # 生成 LaTeX
+tectonic main_v2.tex                        # 或在 Overleaf 里编译
+cp main_v2.pdf files/CV_hshi.pdf            # 网站上的 CV 链接指向这个文件
+```
+
+- 论文编号（[J5]、[C26] 等）自动生成；在 `profile.yml` 的 `cv_note`、`cv_software` 里用 `{论文id}` 引用。
+- `selected: true` 的论文在 CV 里带星号。
+- 版式在 `tools/cv_preamble.tex`。
+
+## 其他
+
+- 字体（Newsreader、Inter）放在 `assets/fonts/`，自托管，不依赖外部服务。
+- 深浅色：默认跟随系统，导航栏右侧的按钮可以切换并记住选择。
+- 链接预览图是 `assets/img/og.png`，换头像或单位后需要重新做一张。
+
 ## 本地预览
 
 ```sh
 bundle install
 bundle exec jekyll serve
+```
+
+系统自带的 Ruby 太旧时，用 Homebrew 的 Ruby（`brew install ruby`）再装 `jekyll`、`jekyll-seo-tag`、`jekyll-sitemap`：
+
+```sh
+JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve
 ```
