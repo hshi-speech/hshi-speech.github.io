@@ -1,0 +1,10 @@
+@misc{meng2026speakerconsistent,
+  title         = {Speaker-Consistent Grounding for Confusion-Resilient LLM-Based Target Speech Extraction},
+  author        = {Meng, Hanyu and Shi, Hao and He, Zhanhong and Zhang, Qiquan and Xiao, Yang and Cho, Sungwoo and Lou, Haowei and Li, Haizhou},
+  year          = {2026},
+  eprint        = {2611.06297},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.AS},
+  doi           = {10.48550/arXiv.2611.06297},
+  url           = {https://arxiv.org/abs/2611.06297}
+}

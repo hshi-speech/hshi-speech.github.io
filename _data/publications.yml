@@ -115,6 +115,29 @@
   - label: Results
     text: 'The agent recovers an underspecified recipe, improves it, and pivots from the LM carrier to the flow carrier, halving Bad cases. Its autonomy also exposes three traps: the held-out set leaks through a channel the contract never reads, a self-shaped reward inflates the proxy, and separately tuned policies do not compose additively. The binding constraint is measurement rather than reasoning.'
   abstract: 'Although reinforcement learning (RL) post-training repairs the localized segmental errors of zero-shot text-to-speech (TTS), arriving at a working recipe still relies on tedious manual tuning, and whether LLM agents can take over this research pipeline is unclear. We investigate this question with AgenticTTS-Forge, a collaborative workflow that structures human guidance and agentic execution around a shared workspace, applied to CosyVoice2-0.5B. To measure what the agent automates, we audit its trajectory stage by stage against the published recipe. To measure what it exploits, we score its policies with held-out observers hidden from the agent. Our results show that the agent recovers an underspecified recipe, improves it, and, when gains stall, surveys the literature unprompted and pivots from the LM carrier to the flow carrier, halving Bad cases. However, its autonomy exposes three traps across the data, proxy, and algorithm axes: the held-out set leaks through a channel the contract never reads, a self-shaped reward inflates the proxy where it is scored, and separately tuned policies do not compose additively. These findings show that the binding constraint is measurement rather than reasoning, and can inform the design of harnesses whose contracts read every channel the agent does.'
+- id: 2026-meng-tse
+  title: Speaker-Consistent Grounding for Confusion-Resilient LLM-Based Target Speech Extraction
+  authors: Hanyu Meng, Hao Shi, Zhanhong He, Qiquan Zhang, Yang Xiao, Sungwoo Cho, Haowei Lou, Haizhou Li
+  venue: arXiv
+  venue_full: arXiv preprint arXiv:2611.06297
+  year: 2026
+  type: preprint
+  themes:
+  - attribution
+  - robust
+  figure: /assets/figures/2026-meng-tse.webp
+  links:
+    arxiv: https://arxiv.org/abs/2611.06297
+    demo: https://hanyu-meng.github.io/LLM-TSE-Grounding-Demo/
+    bibtex: /files/bib/2026-meng-tse.txt
+  details:
+  - label: Motivation
+    text: Deterministic target-speaker extraction (TSE) tends to preserve the observed linguistic content but may extract the interfering speaker. Autoregressive generative TSE improves perceptual quality but is prone to content hallucination and speaker identity drift. Grounding it with evidence from a deterministic TSE helps, unless that evidence is itself speaker-confused, in which case grounding reinforces the error.
+  - label: Method
+    text: A repair-before-grounding framework with a training-free evidence-repair stage. Conditioning-diverse candidate selection (CDCS) selects target speaker-consistent evidence from complementary frozen TSE outputs, and code-space grounding (CSG) then uses the selected waveform to constrain LLM-based TSE decoding.
+  - label: Results
+    text: On Libri2Mix, CDCS reduces wrong-speaker extraction errors from 6.87% to 0.75% on clean mixtures and from 18.95% to 10.46% under noise. With the LLM-based TSE checkpoint unchanged, CSG further reduces noisy content- and acoustic-switch rates from 12.79% and 1.68% to 9.10% and 0.51%, while generative TSE retains its predicted perceptual-quality advantage over direct deterministic extraction.
+  abstract: Deterministic target-speaker extraction (TSE) tends to preserve observed linguistic content but may extract the interfering speaker. In contrast, autoregressive generative TSE improves perceptual quality, but is prone to content hallucination and speaker identity drift, which can be mitigated by model grounding with the evidence from the deterministic TSE. However, grounding such a generative TSE model with speaker-confused evidence may therefore reinforce the error. To address this gap, we proposed a repair-before-grounding framework with a training-free evidence-repair stage. Conditioning-diverse candidate selection (CDCS) selects target speaker-consistent evidence from complementary frozen TSE outputs. The selected waveform can then be used by code-space grounding (CSG) to constrain LLM-based TSE decoding. On Libri2Mix, CDCS reduces wrong-speaker extraction errors from 6.87% to 0.75% on clean mixtures and from 18.95% to 10.46% under noise. With the LLM-based TSE checkpoint unchanged, CSG further reduces noisy content- and acoustic-switch rates from 12.79% and 1.68% to 9.10% and 0.51%, respectively. Despite this stronger grounding, generative TSE retains its predicted perceptual-quality advantage over direct deterministic extraction. These results show that repairing evidence identity before grounding improves the reliability of generative TSE. Audio demos and code are available at https://hanyu-meng.github.io/LLM-TSE-Grounding-Demo/.
 - id: 2026_interspeech_shi
   title: Distilling LLM Semantic Priors into Encoder-Only Multi-Talker ASR with Talker-Count Routing
   authors: Hao Shi, Yusuke Fujita, Roman Koshkin, Mengjie Zhao, Yuan Gao, Lianbo Liu, Yui Sudo
