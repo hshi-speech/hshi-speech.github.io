@@ -3,7 +3,8 @@
 # Sources: _data/profile.yml, _data/publications.yml, tools/cv_preamble.tex.
 # Optional private files are merged in order. They are kept outside this public repository and
 # can add: `under_review` (unpublished submissions), `advisors` (a line under a degree),
-# and `fellows` (a Selected Collaborators section, plus a dagger after those names in the lists).
+# `fellows` (a Selected Collaborators section, plus a dagger after those names in the lists),
+# and `hide_sections` (sections written as comments; currently "Fellowships and Honors").
 # Without any, the result is the public CV that the website links to.
 require "yaml"
 
@@ -136,6 +137,10 @@ unless FELLOWS.empty?
 end
 fellow_note = FELLOWS.empty? ? "" : " $^{\\dagger}$\\,IEEE Fellow."
 
+# Sections named in `hide_sections` are written as comments, so they can be switched back on in Overleaf.
+honors_section = "\\section{Fellowships and Honors}\n#{honors}"
+honors_section = honors_section.lines.map { |l| "%" + l }.join if (PRIV["hide_sections"] || []).include?("Fellowships and Honors")
+
 n      = pubs.size
 count  = ->(t) { pubs.count { |p| p["type"] == t } }
 first  = pubs.count { |p| p["authors"].start_with?("Hao Shi") }
@@ -189,8 +194,7 @@ HEAD
   \\section{Mentoring}
   #{mentoring}
 
-  \\section{Fellowships and Honors}
-  #{honors}
+  #{honors_section}
 
   \\section{Open-Source Software and Models}
   #{software}
