@@ -1,16 +1,19 @@
 # Generates the LaTeX CV from the website data, so the CV and the site cannot drift apart.
-#   ruby tools/gen_cv.rb [output.tex] [private.yml]     (default output: ../CV_hshi/main_v2.tex)
+#   ruby tools/gen_cv.rb [output.tex] [private.yml ...]     (default output: ../CV_hshi/main_v2.tex)
 # Sources: _data/profile.yml, _data/publications.yml, tools/cv_preamble.tex.
-# The optional private.yml adds unpublished submissions (an Under Review section and
-# "submitted to" notes on preprints). It is kept outside this public repository; without it
-# the result is the public CV that the website links to.
+# Optional private files are merged in order. They are kept outside this public repository and
+# can add: `under_review` (unpublished submissions), `advisors` (a line under a degree),
+# and `fellows` (a Selected Collaborators section, plus a dagger after those names in the lists).
+# Without any, the result is the public CV that the website links to.
 require "yaml"
 
 repo = File.expand_path("..", __dir__)
 out  = ARGV[0] || File.expand_path("../CV_hshi/main_v2.tex", repo)
 pubs = YAML.load_file(File.join(repo, "_data/publications.yml"))
 prof = YAML.load_file(File.join(repo, "_data/profile.yml"))
-PRIV = ARGV[1] ? YAML.load_file(ARGV[1]) : {}
+PRIV = (ARGV[1..] || []).map { |f| YAML.load_file(f) }.reduce({}, :merge)
+FELLOWS  = (PRIV["fellows"] || [])
+FELLOW_NAMES = FELLOWS.map { |f| f["name"] }
 UR    = PRIV["under_review"]
 # Preprints that the private file lists under review move to that section.
 MOVED = UR && UR["show"] ? UR["items"].map { |u| u["id"] }.compact : []
@@ -21,7 +24,7 @@ def tex(s)
 end
 
 def authors(p)
-  a = p["authors"].split(", ").map { |n| n == "Hao Shi" ? "\\me" : tex(n) }
+  a = p["authors"].split(", ").map { |n| n == "Hao Shi" ? "\\me" : tex(n) + (FELLOW_NAMES.include?(n) ? "\\fellow" : "") }
   a.size > 1 ? a[0..-2].join(", ") + ", and " + a[-1] : a[0]
 end
 
@@ -62,6 +65,8 @@ def entry(label, body) = "\\serviceentry{#{tex(label)}}{#{body}}"
 
 edu = prof["education"].map do |e|
   detail = []
+  adv = (PRIV["advisors"] || {})[e["title"]]
+  detail << "Advisor: #{tex(adv)}." if adv
   detail << "#{tex(e["lab"])}." if e["lab"]
   detail << "Thesis: \\href{#{e["thesis_url"]}}{\\emph{#{tex(e["thesis"])}}}." if e["thesis"]
   "\\cventry{#{tex(e["date"])}}{#{tex(e["title"])}}{#{tex([e["dept"], e["org"]].compact.join(", "))}}{#{tex(e["place"])}}{#{detail.join(" ")}}"
@@ -116,6 +121,21 @@ if UR
 end
 review_note = UR && UR["show"] ? " #{UR["items"].size} more are under review." : ""
 
+collab = ""
+unless FELLOWS.empty?
+  ur_items = UR && UR["show"] ? UR["items"] : []
+  rows = FELLOWS.map do |f|
+    keys = (pubs + moved).select { |p| p["authors"].split(", ").include?(f["name"]) }.map { |p| KEYS[p["id"]] }
+    ur_items.each_with_index { |u, i| keys << "U#{ur_items.size - i}" if u["authors"] && u["authors"].split(", ").include?(f["name"]) }
+    order = ->(k) { ["J", "C", "P", "U"].index(k[0]) * 1000 - k[1..].to_i }
+    keys = keys.uniq.sort_by(&order)
+    abort "no joint paper found for #{f["name"]}" if keys.empty?
+    "\\collab{#{tex(f["title"] || "Prof.")} #{tex(f["name"])}}{#{tex(f["honor"] || "IEEE Fellow")}}{#{tex(f["affiliation"])}}{#{keys.size > 6 ? keys.first(5).join(", ") + " and #{keys.size - 5} more" : keys.join(", ")}}"
+  end
+  collab = "\\section{#{PRIV["fellows_heading"] || "Selected Collaborators"}}\n" + rows.join("\n") + "\n"
+end
+fellow_note = FELLOWS.empty? ? "" : " $^{\\dagger}$\\,IEEE Fellow."
+
 n      = pubs.size
 count  = ->(t) { pubs.count { |p| p["type"] == t } }
 first  = pubs.count { |p| p["authors"].start_with?("Hao Shi") }
@@ -159,8 +179,12 @@ HEAD
   \\section{Research Appointments}
   #{exp}
 
+  #{collab}
+  % Kept in one box so the heading stays with its entries.
+  \\par\\vspace{0.85em}\\noindent\\begin{minipage}{\\textwidth}
   \\section{Professional Service}
   #{service}
+  \\end{minipage}\\par
 
   \\section{Mentoring}
   #{mentoring}
@@ -177,7 +201,7 @@ HEAD
   % Heading, summary and the journal list are kept in one box so the heading never sits alone.
   \\par\\vspace{1.05em}\\noindent\\begin{minipage}{\\textwidth}
   \\section{Publications}
-  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints; first author of #{first}.#{review_note} \\rep marks representative work.\\par}
+  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints; first author of #{first}.#{review_note} \\rep marks representative work.#{fellow_note}\\par}
   \\small
   \\pubgroup{Journal Articles}
   \\begin{publist}

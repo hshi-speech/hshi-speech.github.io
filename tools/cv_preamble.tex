@@ -35,6 +35,12 @@
 \newcommand{\me}{\textbf{Hao Shi}}
 \newcommand{\pubkey}[1]{\textcolor{blue}{\footnotesize\bfseries[#1]}}
 \newcommand{\rep}{\textcolor{blue}{$\bigstar$}\,}
+\newcommand{\fellow}{$^{\dagger}$}
+% name, honour, affiliation, joint paper keys
+\newcommand{\collab}[4]{%
+  \begin{itemize}[leftmargin=1.2em,labelwidth=0.7em,labelsep=0.5em,align=left,topsep=0pt,partopsep=0pt,parsep=0pt,itemsep=0pt]
+  \item[\textcolor{blue}{\tiny$\blacksquare$}] \textbf{#1} \textcolor{blue}{\small(#2)}, #3 \hfill {\small\color{muted}[#4]}
+  \end{itemize}\vspace{0.16em}}
 \newcommand{\dateblock}[1]{\textcolor{blue}{\small\bfseries #1}}
 % date, title, organisation, place, detail line (may be empty)
 \newcommand{\cventry}[5]{%
