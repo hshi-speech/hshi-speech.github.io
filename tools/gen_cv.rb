@@ -11,7 +11,9 @@ out  = ARGV[0] || File.expand_path("../CV_hshi/main_v2.tex", repo)
 pubs = YAML.load_file(File.join(repo, "_data/publications.yml"))
 prof = YAML.load_file(File.join(repo, "_data/profile.yml"))
 PRIV = ARGV[1] ? YAML.load_file(ARGV[1]) : {}
-SUBMITTED = PRIV["submitted"] || {}
+UR    = PRIV["under_review"]
+# Preprints that the private file lists under review move to that section.
+MOVED = UR && UR["show"] ? UR["items"].map { |u| u["id"] }.compact : []
 
 def tex(s)
   s.to_s.gsub("&", "\\\\&").gsub("%", "\\%").gsub("#", "\\#").gsub("_", "\\_")
@@ -25,10 +27,7 @@ end
 
 def venue(p)
   v = p["venue_full"]
-  if p["type"] == "preprint"
-    sub = SUBMITTED[p["id"]] ? "; submitted to \\emph{#{tex(SUBMITTED[p["id"]])}}" : ""
-    return "#{tex(v)}, #{p["year"]}#{sub}"
-  end
+  return "#{tex(v)}, #{p["year"]}" if p["type"] == "preprint"
   return "in \\emph{#{tex($1)}}, #{p["year"]}, to appear" if v =~ /\A(.*?)\s*\(to appear\)\z/
   name, rest = v.split(/, (?=vol\.|no\.|pp\.)/, 2)
   s = "\\emph{#{tex(name)}}"
@@ -37,8 +36,9 @@ def venue(p)
   "#{s}, #{p["year"]}"
 end
 
-# Keys: [J5] .. [J1], [C30] .. [C1], [P5] .. [P1], newest first.
+# Keys: [J5] .. [J1], [C30] .. [C1], [P5] .. [P1], newest first; [U..] for papers under review.
 KEYS = {}
+moved, pubs = pubs.partition { |p| MOVED.include?(p["id"]) }
 lists = {}
 { "journal" => "J", "conference" => "C", "preprint" => "P" }.each do |type, letter|
   ps = pubs.select { |p| p["type"] == type }
@@ -47,6 +47,8 @@ lists = {}
     "\\item[{\\pubkey{#{key}}}] #{p["selected"] ? "\\rep " : ""}#{authors(p)},\n``#{tex(p["title"])},''\n#{venue(p)}."
   end.join("\n\n")
 end
+
+UR["items"].each_with_index { |u, i| KEYS[u["id"]] = "U#{UR["items"].size - i}" if u["id"] } if UR && UR["show"]
 
 # "text {id} {id2}; more {id3}" -> "text [C26, C29]; more [P3]"
 def cite(s)
@@ -98,18 +100,21 @@ software = prof["cv_software"].map do |s|
   entry(s["label"], "#{cite(s["text"])} #{links}.")
 end.join("\n")
 
-ur = PRIV["under_review"]
 under_review = ""
-if ur
+if UR
   lines = ["\\pubgroup{Under Review}", "\\begin{publist}"] +
-    ur["items"].each_with_index.flat_map do |u, i|
-      ["\\item[{\\pubkey{U#{ur["items"].size - i}}}] #{authors(u)},",
-       "``#{tex(u["title"])},''",
-       "submitted to \\emph{#{tex(u["venue"])}}."]
+    UR["items"].each_with_index.flat_map do |u, i|
+      p = u["id"] ? moved.find { |m| m["id"] == u["id"] } || pubs.find { |m| m["id"] == u["id"] } : u
+      abort "unknown paper id in under_review: #{u["id"]}" unless p
+      arxiv = u["id"] && p["venue_full"][/arXiv:\S+/] ? " (#{p["venue_full"][/arXiv:\S+/]})" : ""
+      ["\\item[{\\pubkey{U#{UR["items"].size - i}}}] #{p["selected"] ? "\\rep " : ""}#{authors(p)},",
+       "``#{tex(p["title"])},''",
+       "submitted to \\emph{#{tex(u["venue"])}}#{arxiv}."]
     end + ["\\end{publist}"]
-  lines = lines.map { |l| "% " + l }.unshift("% Under Review is switched off (under_review.show in cv_private.yml). Uncomment to show it.") unless ur["show"]
+  lines = lines.map { |l| "% " + l }.unshift("% Under Review is switched off (under_review.show in cv_private.yml). Uncomment to show it.") unless UR["show"]
   under_review = lines.join("\n")
 end
+review_note = UR && UR["show"] ? " #{UR["items"].size} more are under review." : ""
 
 n      = pubs.size
 count  = ->(t) { pubs.count { |p| p["type"] == t } }
@@ -172,7 +177,7 @@ HEAD
   % Heading, summary and the journal list are kept in one box so the heading never sits alone.
   \\par\\vspace{1.05em}\\noindent\\begin{minipage}{\\textwidth}
   \\section{Publications}
-  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints; first author of #{first}. \\rep marks representative work.\\par}
+  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints; first author of #{first}.#{review_note} \\rep marks representative work.\\par}
   \\small
   \\pubgroup{Journal Articles}
   \\begin{publist}
@@ -196,5 +201,6 @@ HEAD
   \\end{document}
 BODY
 
+doc = doc.gsub("?,''", "?''")   # a title ending in a question mark takes no comma
 File.write(out, doc)
 puts "wrote #{out} (#{n} papers)"
