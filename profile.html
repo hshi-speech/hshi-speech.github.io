@@ -53,7 +53,8 @@ description: "Curriculum vitae of Hao Shi: education, research appointments, pro
   <dl class="timeline">
     <dt>Students</dt>
     <dd>
-      {%- for m in pr.mentoring %}
+      {%- assign shown = pr.mentoring | where_exp: "m", "m.show != false" %}
+      {%- for m in shown %}
       {{ m.name }}, {{ m.affiliation }}{% if m.papers %} <span class="refs">(joint work: {% include paper-refs.html ids=m.papers plain=true %})</span>{% endif %}{% unless forloop.last %}<br>{% endunless %}
       {%- endfor %}
     </dd>

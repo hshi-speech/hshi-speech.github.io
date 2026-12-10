@@ -63,6 +63,7 @@ tectonic main_v2.tex                        # 或在 Overleaf 里编译
 cp main_v2.pdf files/CV_hshi.pdf            # 网站上的 CV 链接指向这个文件
 ```
 
+- 在投论文不放在这个公开仓库里。完整版 CV 需要的 Under Review 一节和 preprint 的 “submitted to” 标注写在仓库外的私有文件里，生成时作为第二个参数传入：`ruby tools/gen_cv.rb main_v2.tex cv_private.yml`。不传就是网站上的公开版。
 - 论文编号（[J5]、[C26] 等）自动生成；在 `profile.yml` 的 `cv_note`、`cv_software` 里用 `{论文id}` 引用。
 - `selected: true` 的论文在 CV 里带星号。
 - 版式在 `tools/cv_preamble.tex`。

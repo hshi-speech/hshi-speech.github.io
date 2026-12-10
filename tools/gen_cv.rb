@@ -1,12 +1,17 @@
 # Generates the LaTeX CV from the website data, so the CV and the site cannot drift apart.
-#   ruby tools/gen_cv.rb [output.tex]      (default: ../CV_hshi/main_v2.tex)
+#   ruby tools/gen_cv.rb [output.tex] [private.yml]     (default output: ../CV_hshi/main_v2.tex)
 # Sources: _data/profile.yml, _data/publications.yml, tools/cv_preamble.tex.
+# The optional private.yml adds unpublished submissions (an Under Review section and
+# "submitted to" notes on preprints). It is kept outside this public repository; without it
+# the result is the public CV that the website links to.
 require "yaml"
 
 repo = File.expand_path("..", __dir__)
 out  = ARGV[0] || File.expand_path("../CV_hshi/main_v2.tex", repo)
 pubs = YAML.load_file(File.join(repo, "_data/publications.yml"))
 prof = YAML.load_file(File.join(repo, "_data/profile.yml"))
+PRIV = ARGV[1] ? YAML.load_file(ARGV[1]) : {}
+SUBMITTED = PRIV["submitted"] || {}
 
 def tex(s)
   s.to_s.gsub("&", "\\\\&").gsub("%", "\\%").gsub("#", "\\#").gsub("_", "\\_")
@@ -20,7 +25,10 @@ end
 
 def venue(p)
   v = p["venue_full"]
-  return "#{tex(v)}, #{p["year"]}" if p["type"] == "preprint"
+  if p["type"] == "preprint"
+    sub = SUBMITTED[p["id"]] ? "; submitted to \\emph{#{tex(SUBMITTED[p["id"]])}}" : ""
+    return "#{tex(v)}, #{p["year"]}#{sub}"
+  end
   return "in \\emph{#{tex($1)}}, #{p["year"]}, to appear" if v =~ /\A(.*?)\s*\(to appear\)\z/
   name, rest = v.split(/, (?=vol\.|no\.|pp\.)/, 2)
   s = "\\emph{#{tex(name)}}"
@@ -74,8 +82,11 @@ service = service.gsub("''\\par", ".''\\par").gsub(/''\}$/, ".''}")
 
 mentoring = entry("Students", prof["mentoring"].map do |m|
   joint = m["papers"] ? " (joint work: [#{m["papers"].map { |i| KEYS.fetch(i) }.join(", ")}])" : ""
-  "#{tex(m["name"])}, #{tex(m["affiliation"])}#{joint}."
+  line = "#{tex(m["name"])}, #{tex(m["affiliation"])}#{joint}."
+  m["show"] == false ? "% #{line}" : line
 end.join("\\par\n"))
+# A hidden entry is a comment line: keep the closing brace on its own line, and no \par before it.
+mentoring = mentoring.gsub(/\\par\n(% [^\n]*)/, "\n\\1").sub(/\}\z/, "\n}")
 
 honors = prof["honors"].map do |h|
   years = h["date"].scan(/\d{4}/).uniq.join("--")
@@ -87,15 +98,18 @@ software = prof["cv_software"].map do |s|
   entry(s["label"], "#{cite(s["text"])} #{links}.")
 end.join("\n")
 
-ur = prof["cv_under_review"]
-under_review = ["\\pubgroup{Under Review}", "\\begin{publist}"] +
-  ur["items"].each_with_index.flat_map do |u, i|
-    ["\\item[{\\pubkey{U#{ur["items"].size - i}}}] #{authors(u)},",
-     "``#{tex(u["title"])},''",
-     "submitted to \\emph{#{tex(u["venue"])}}."]
-  end + ["\\end{publist}"]
-under_review = under_review.map { |l| "% " + l }.unshift("% Under Review is switched off (cv_under_review.show in _data/profile.yml). Uncomment to show it.") unless ur["show"]
-under_review = under_review.join("\n")
+ur = PRIV["under_review"]
+under_review = ""
+if ur
+  lines = ["\\pubgroup{Under Review}", "\\begin{publist}"] +
+    ur["items"].each_with_index.flat_map do |u, i|
+      ["\\item[{\\pubkey{U#{ur["items"].size - i}}}] #{authors(u)},",
+       "``#{tex(u["title"])},''",
+       "submitted to \\emph{#{tex(u["venue"])}}."]
+    end + ["\\end{publist}"]
+  lines = lines.map { |l| "% " + l }.unshift("% Under Review is switched off (under_review.show in cv_private.yml). Uncomment to show it.") unless ur["show"]
+  under_review = lines.join("\n")
+end
 
 n      = pubs.size
 count  = ->(t) { pubs.count { |p| p["type"] == t } }

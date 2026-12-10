@@ -84,15 +84,17 @@ service:
     items:
       - text: "IEEE Member, ISCA Member"
 
+# `show: false` hides an entry on the website and writes it as a comment in the PDF source.
 mentoring:
   - name: "Xuanjun Chen"
     affiliation: "National Taiwan University"
     papers: [2026-shi-ruby, 2026-chen-agentictts]
-  - name: "Ting Zou"
+  - name: "Ting Zou, Yongyi Deng, Yufei Hu"
     affiliation: "Wuhan University"
   - name: "Jiahui Zhao"
     affiliation: "Tianjin University"
     papers: [icassp-2025-zhao]
+    show: false
 
 honors:
   - date: "2022.04 – 2024.03"
@@ -123,12 +125,3 @@ cv_software:
       - { label: "Code", url: "https://github.com/sbintuitions/sarashina2.2-tts" }
       - { label: "model", url: "https://huggingface.co/sbintuitions/sarashina2.2-tts" }
       - { label: "benchmark", url: "https://github.com/sbintuitions/JoyoKanji-Yomi-Benchmark" }
-
-# PDF only: papers under review. With `show: false` the section is written into the .tex as
-# comments, so it can be switched on here or by uncommenting those lines in Overleaf.
-cv_under_review:
-  show: false
-  items:
-    - authors: "Hao Shi, Yuan Gao, Zhaoheng Ni, Junyi Peng, Gongping Huang, Yu Tsao, Xugang Lu"
-      title: "Grounded Decoding for Autoregressive Speech Enhancement via Adaptive Code-Space Grounding and Local LLM Refinement"
-      venue: "IEEE Transactions on Audio, Speech and Language Processing"
