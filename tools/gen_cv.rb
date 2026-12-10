@@ -87,6 +87,16 @@ software = prof["cv_software"].map do |s|
   entry(s["label"], "#{cite(s["text"])} #{links}.")
 end.join("\n")
 
+ur = prof["cv_under_review"]
+under_review = ["\\pubgroup{Under Review}", "\\begin{publist}"] +
+  ur["items"].each_with_index.flat_map do |u, i|
+    ["\\item[{\\pubkey{U#{ur["items"].size - i}}}] #{authors(u)},",
+     "``#{tex(u["title"])},''",
+     "submitted to \\emph{#{tex(u["venue"])}}."]
+  end + ["\\end{publist}"]
+under_review = under_review.map { |l| "% " + l }.unshift("% Under Review is switched off (cv_under_review.show in _data/profile.yml). Uncomment to show it.") unless ur["show"]
+under_review = under_review.join("\n")
+
 n      = pubs.size
 count  = ->(t) { pubs.count { |p| p["type"] == t } }
 first  = pubs.count { |p| p["authors"].start_with?("Hao Shi") }
@@ -167,12 +177,7 @@ HEAD
   #{lists["preprint"]}
   \\end{publist}
 
-  \\pubgroup{Under Review}
-  \\begin{publist}
-  \\item[{\\pubkey{U1}}] \\me, Yuan Gao, Zhaoheng Ni, Junyi Peng, Gongping Huang, Yu Tsao, and Xugang Lu,
-  ``Grounded Decoding for Autoregressive Speech Enhancement via Adaptive Code-Space Grounding and Local LLM Refinement,''
-  submitted to \\emph{IEEE Transactions on Audio, Speech and Language Processing}.
-  \\end{publist}
+  #{under_review}
 
   \\end{document}
 BODY

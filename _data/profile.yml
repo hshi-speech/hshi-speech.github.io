@@ -123,3 +123,12 @@ cv_software:
       - { label: "Code", url: "https://github.com/sbintuitions/sarashina2.2-tts" }
       - { label: "model", url: "https://huggingface.co/sbintuitions/sarashina2.2-tts" }
       - { label: "benchmark", url: "https://github.com/sbintuitions/JoyoKanji-Yomi-Benchmark" }
+
+# PDF only: papers under review. With `show: false` the section is written into the .tex as
+# comments, so it can be switched on here or by uncommenting those lines in Overleaf.
+cv_under_review:
+  show: false
+  items:
+    - authors: "Hao Shi, Yuan Gao, Zhaoheng Ni, Junyi Peng, Gongping Huang, Yu Tsao, Xugang Lu"
+      title: "Grounded Decoding for Autoregressive Speech Enhancement via Adaptive Code-Space Grounding and Local LLM Refinement"
+      venue: "IEEE Transactions on Audio, Speech and Language Processing"
