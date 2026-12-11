@@ -335,6 +335,7 @@ a.thumb { cursor: pointer; }
 .citation { margin: 14px 0 0; color: var(--muted); font-size: .84rem; }
 
 /* Publications archive */
+.authors .corr { margin-left: 1px; font-size: 0.72em; font-weight: 400; color: var(--muted); cursor: help; }
 .filters { margin: -8px 0 1.6rem; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: .9rem; }
 .filter-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }

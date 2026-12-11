@@ -340,6 +340,7 @@
 - id: icassp-2025-zhao
   title: Adapting Whisper for Code-Switching Through Encoding Refining and Language-Aware Decoding
   authors: Jiahui Zhao, Hao Shi, Chenrui Cui, Tianrui Wang, Hexin Liu, Zhaoheng Ni, Lingxuan Ye, Longbiao Wang
+  corresponding: true
   venue: IEEE ICASSP
   venue_full: Proc. IEEE ICASSP, pp. 1–5
   year: 2025
@@ -629,6 +630,7 @@
 - id: interspeech-2022-song
   title: Language-Specific Characteristic Assistance for Code-Switching Speech Recognition
   authors: Tongtong Song, Qiang Xu, Meng Ge, Longbiao Wang, Hao Shi, Yongjie Lv, Yuqin Lin, Jianwu Dang
+  corresponding: true
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 3924–3928
   year: 2022
@@ -646,6 +648,7 @@
 - id: interspeech-2022-xu
   title: Self-Distillation Based on High-Level Information Supervision for Compressing End-to-End ASR Model
   authors: Qiang Xu, Tongtong Song, Longbiao Wang, Hao Shi, Yuqin Lin, Yongjie Lv, Meng Ge, Qiang Yu, Jianwu Dang
+  corresponding: true
   venue: INTERSPEECH
   venue_full: Proc. INTERSPEECH, pp. 1716–1720
   year: 2022

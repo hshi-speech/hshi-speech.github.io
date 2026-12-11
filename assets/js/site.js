@@ -112,6 +112,7 @@
   form.hidden = false;
   var topics = document.querySelectorAll('.subnav [data-theme]');
   var first = document.getElementById('f-first');
+  var corr = document.getElementById('f-corr');
   var journal = document.getElementById('f-journal');
   var text = document.getElementById('f-text');
   var count = document.getElementById('f-count');
@@ -124,7 +125,7 @@
 
   function apply() {
     var q = text.value.trim().toLowerCase();
-    var active = theme !== 'all' || first.checked || journal.checked || q;
+    var active = theme !== 'all' || first.checked || corr.checked || journal.checked || q;
     var total = 0;
     var perTopic = { all: 0 }; // what each topic link would show under the other filters
     years.forEach(function (y, i) {
@@ -132,6 +133,7 @@
       y.querySelectorAll('.entry').forEach(function (a) {
         var themes = a.dataset.themes.split(' ');
         var match = (!first.checked || a.dataset.first === '1') &&
+          (!corr.checked || a.dataset.corr === '1') &&
           (!journal.checked || a.dataset.type === 'journal') &&
           (!q || a.dataset.text.indexOf(q) >= 0);
         var ok = match && (theme === 'all' || themes.indexOf(theme) >= 0);
@@ -177,9 +179,9 @@
       document.querySelector('.filters').scrollIntoView();
     });
   });
-  [first, journal].forEach(function (el) { el.addEventListener('change', apply); });
+  [first, corr, journal].forEach(function (el) { el.addEventListener('change', apply); });
   reset.addEventListener('click', function () {
-    first.checked = journal.checked = false;
+    first.checked = corr.checked = journal.checked = false;
     text.value = '';
     selectTheme('all');
     history.replaceState(null, '', location.pathname);
