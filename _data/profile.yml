@@ -89,12 +89,11 @@ mentoring:
   - name: "Xuanjun Chen"
     affiliation: "National Taiwan University"
     papers: [2026-shi-ruby, 2026-chen-agentictts]
-  - name: "Ting Zou, Yongyi Deng, Yufei Hu"
+  - name: "Ting Zou"
     affiliation: "Wuhan University"
   - name: "Jiahui Zhao"
     affiliation: "Tianjin University"
     papers: [icassp-2025-zhao]
-    show: false
 
 honors:
   - date: "2022.04 – 2024.03"
