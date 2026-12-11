@@ -2,7 +2,7 @@
 {%- assign p = include.p -%}
 {%- assign lead = p.authors | slice: 0, 7 -%}
 <article class="entry{% if p.selected and include.anchor %} is-selected{% endif %}"{% if include.anchor %} id="{{ p.id }}"{% endif %}
-  data-themes="{{ p.themes | join: ' ' }}" data-type="{{ p.type }}" data-first="{% if lead == 'Hao Shi' %}1{% else %}0{% endif %}" data-corr="{% if p.corresponding %}1{% else %}0{% endif %}"
+  data-themes="{{ p.themes | join: ' ' }}" data-type="{{ p.type }}" data-first="{% if lead == 'Hao Shi' %}1{% else %}0{% endif %}" data-venue="{{ p.venue | replace: 'IEEE/ACM ', 'IEEE ' | escape }}" data-corr="{% if p.corresponding %}1{% else %}0{% endif %}"
   data-text="{{ p.title | append: ' ' | append: p.authors | append: ' ' | append: p.venue | append: ' ' | append: p.year | downcase | escape }}">
   {%- if p.figure and include.compact %}
   <a class="thumb" href="{{ '/publications/' | relative_url }}#{{ p.id }}" tabindex="-1" aria-hidden="true"><img src="{{ p.figure | relative_url }}" alt="" loading="lazy" decoding="async"></a>

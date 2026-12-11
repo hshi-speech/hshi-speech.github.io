@@ -20,6 +20,7 @@ description: "Complete publication archive of Hao Shi, by year and research topi
     <label><input type="checkbox" id="f-first"> First author</label>
     <label><input type="checkbox" id="f-corr"> Corresponding author</label>
     <label><input type="checkbox" id="f-journal"> Journals</label>
+    <select id="f-venue" aria-label="Filter by venue"><option value="">All venues</option></select>
     <input type="search" id="f-text" placeholder="Search title, author, venue" aria-label="Search publications">
   </div>
   <p class="filter-status"><span id="f-count" aria-live="polite">{{ pubs.size }} papers</span> <button type="button" class="textbtn" id="f-toggle">Expand all years</button> <button type="button" class="textbtn" id="f-reset" hidden>Reset filters</button></p>

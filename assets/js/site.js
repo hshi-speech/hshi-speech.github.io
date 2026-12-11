@@ -114,6 +114,7 @@
   var first = document.getElementById('f-first');
   var corr = document.getElementById('f-corr');
   var journal = document.getElementById('f-journal');
+  var venue = document.getElementById('f-venue');
   var text = document.getElementById('f-text');
   var count = document.getElementById('f-count');
   var toggle = document.getElementById('f-toggle');
@@ -122,10 +123,24 @@
   var defaultOpen = years.map(function (y) { return y.open; });
   var reset = document.getElementById('f-reset');
   var theme = 'all';
+  
+  // Venue options, most frequent first.
+  var venueCount = {};
+  document.querySelectorAll('#archive .entry').forEach(function (a) {
+    venueCount[a.dataset.venue] = (venueCount[a.dataset.venue] || 0) + 1;
+  });
+  Object.keys(venueCount).sort(function (a, b) {
+    return venueCount[b] - venueCount[a] || a.localeCompare(b);
+  }).forEach(function (v) {
+    var o = document.createElement('option');
+    o.value = v;
+    o.textContent = v + ' (' + venueCount[v] + ')';
+    venue.appendChild(o);
+  });
 
   function apply() {
     var q = text.value.trim().toLowerCase();
-    var active = theme !== 'all' || first.checked || corr.checked || journal.checked || q;
+    var active = theme !== 'all' || first.checked || corr.checked || journal.checked || venue.value || q;
     var total = 0;
     var perTopic = { all: 0 }; // what each topic link would show under the other filters
     years.forEach(function (y, i) {
@@ -135,6 +150,7 @@
         var match = (!first.checked || a.dataset.first === '1') &&
           (!corr.checked || a.dataset.corr === '1') &&
           (!journal.checked || a.dataset.type === 'journal') &&
+          (!venue.value || a.dataset.venue === venue.value) &&
           (!q || a.dataset.text.indexOf(q) >= 0);
         var ok = match && (theme === 'all' || themes.indexOf(theme) >= 0);
         if (match) {
@@ -179,10 +195,13 @@
       document.querySelector('.filters').scrollIntoView();
     });
   });
-  [first, corr, journal].forEach(function (el) { el.addEventListener('change', apply); });
+  // First author and corresponding author exclude each other: ticking one clears the other.
+  first.addEventListener('change', function () { if (first.checked) corr.checked = false; apply(); });
+  corr.addEventListener('change', function () { if (corr.checked) first.checked = false; apply(); });
+  [journal, venue].forEach(function (el) { el.addEventListener('change', apply); });
   reset.addEventListener('click', function () {
     first.checked = corr.checked = journal.checked = false;
-    text.value = '';
+    text.value = venue.value = '';
     selectTheme('all');
     history.replaceState(null, '', location.pathname);
   });

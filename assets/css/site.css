@@ -340,8 +340,13 @@ a.thumb { cursor: pointer; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: .9rem; }
 .filter-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
 .filter-row input[type="checkbox"] { accent-color: var(--accent); }
+.filter-row select {
+  font: inherit; color: var(--ink); background: var(--raised); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 5px 10px; max-width: 100%; cursor: pointer;
+}
+.filter-row select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 .filter-row input[type="search"] {
-  flex: 1 1 220px; min-width: 0; font: inherit; color: var(--ink); background: var(--raised);
+  flex: 1 1 180px; min-width: 0; font: inherit; color: var(--ink); background: var(--raised);
   border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 14px;
 }
 .filter-row input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
