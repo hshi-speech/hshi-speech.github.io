@@ -88,7 +88,8 @@ service = prof["service"].map do |s|
 end.join("\n")
 service = service.gsub("''\\par", ".''\\par").gsub(/''\}$/, ".''}")
 
-mentoring = entry("Students", prof["mentoring"].map do |m|
+# A private file may carry its own `mentoring` list, which then replaces the public one.
+mentoring = entry("Students", (PRIV["mentoring"] || prof["mentoring"]).map do |m|
   joint = m["papers"] ? " (joint work: [#{m["papers"].map { |i| KEYS.fetch(i) }.join(", ")}])" : ""
   line = "#{tex(m["name"])}, #{tex(m["affiliation"])}#{joint}."
   m["show"] == false ? "% #{line}" : line
@@ -205,7 +206,7 @@ HEAD
   % Heading, summary and the journal list are kept in one box so the heading never sits alone.
   \\par\\vspace{1.05em}\\noindent\\begin{minipage}{\\textwidth}
   \\section{Publications}
-  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints; first author of #{first}.#{review_note} \\rep marks representative work.#{fellow_note}\\par}
+  {\\small #{n} papers: #{count.("journal")} journal articles (#{firstj} as first author in IEEE TASLP), #{count.("conference")} conference papers, and #{count.("preprint")} preprints and technical reports; first author of #{first}.#{review_note} \\rep marks representative work.#{fellow_note}\\par}
   \\small
   \\pubgroup{Journal Articles}
   \\begin{publist}

@@ -91,6 +91,7 @@ mentoring:
     papers: [2026-shi-ruby, 2026-chen-agentictts]
   - name: "Tong Zou"
     affiliation: "Wuhan University"
+    papers: [dcase-2026-deng]
   - name: "Jiahui Zhao"
     affiliation: "Tianjin University"
     papers: [icassp-2025-zhao]

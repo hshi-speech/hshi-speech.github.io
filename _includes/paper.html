@@ -17,7 +17,7 @@
     {%- if include.tag %}<p class="stage">{{ include.tag }}</p>{% endif %}
     <h3 class="entry-title">{% if include.compact %}<a href="{{ '/publications/' | relative_url }}#{{ p.id }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
     <p class="authors">{% if p.corresponding %}{{ p.authors | replace: "Hao Shi", '<strong>Hao Shi</strong><sup class="corr" title="Corresponding author">&#9993;&#xFE0E;</sup>' }}{% else %}{{ p.authors | replace: "Hao Shi", "<strong>Hao Shi</strong>" }}{% endif %}</p>
-    <p class="venue"><em>{{ p.venue }}</em>, {{ p.year }}{% if p.type == 'preprint' %} · Preprint{% endif %}</p>
+    <p class="venue"><em>{{ p.venue }}</em>, {{ p.year }}{% if p.kind %} · {{ p.kind }}{% elsif p.type == 'preprint' %} · Preprint{% endif %}</p>
     {%- if include.lead %}<p class="summary">{{ include.lead }}</p>{% endif %}
     <p class="links">{% include link-row.html links=p.links %}{% if include.project %}<a href="{{ '/projects/' | relative_url }}#{{ include.project }}">Project</a>{% endif %}{% if include.compact %}<a href="{{ '/publications/' | relative_url }}#{{ p.id }}">Details</a>{% else %}<button class="expand" type="button" data-toggle="panel-{{ p.id }}" aria-expanded="false" aria-controls="panel-{{ p.id }}">Expand</button>{% endif %}</p>
   </div>

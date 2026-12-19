@@ -1,0 +1,6 @@
+@techreport{Deng2026dcase,
+  author={Deng, Yongyi and Zou, Tong and Tian, Yanxin and Shi, Hao and Yan, Yicheng and Luo, Jiayue and Huang, Gongping},
+  title={A Label-Guided Ensemble System for Spatial Semantic Segmentation of Same-Class Sound Sources},
+  institution={DCASE2026 Challenge},
+  year={2026}
+}
